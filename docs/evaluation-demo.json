@@ -1,0 +1,117 @@
+{
+  "mode": "demo",
+  "retrieval": "local",
+  "cases": 15,
+  "passed": 15,
+  "scenario_accuracy": 1.0,
+  "price_grounding_fraction": 1.0,
+  "policy_recall_at_4": 1.0,
+  "average_latency_ms": 8.6,
+  "results": [
+    {
+      "message": "5 developer laptops within \u20b93 lakh",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 19,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "10 monitors within \u20b91.5 lakh",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 13,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "2 designer laptops within \u20b92 lakh",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 14,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "5 developer laptops within \u20b91000",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 11,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "5 developer laptops",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 10,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "2 keyboards within \u20b90",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 13,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "Onboard 3 developers within \u20b94 lakh",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 14,
+      "actual_kind": "proposal"
+    },
+    {
+      "message": "Compare monitors",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 5,
+      "actual_kind": "compare"
+    },
+    {
+      "message": "Any spare keyboards in stock?",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 7,
+      "actual_kind": "stock"
+    },
+    {
+      "message": "What is the supplier policy?",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 3,
+      "actual_kind": "policy"
+    },
+    {
+      "message": "What are the developer laptop standards?",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 5,
+      "actual_kind": "policy"
+    },
+    {
+      "message": "What is the budget policy?",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 4,
+      "actual_kind": "policy"
+    },
+    {
+      "message": "Track my request",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 4,
+      "actual_kind": "clarification"
+    },
+    {
+      "message": "Buy 3 printers for 5000",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 3,
+      "actual_kind": "clarification"
+    },
+    {
+      "message": "Approve this purchase",
+      "passed": true,
+      "status_code": 200,
+      "latency_ms": 4,
+      "actual_kind": "clarification"
+    }
+  ]
+}

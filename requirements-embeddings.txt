@@ -1,0 +1,2 @@
+# Install the CPU build of torch first (see SETUP_WINDOWS.md) to avoid GPU packages.
+sentence-transformers==6.3.0

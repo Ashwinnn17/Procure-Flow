@@ -1,0 +1,13 @@
+export type User = { id: string; name: string; role: 'requester' | 'approver'; department: string }
+export type Config = { demo: boolean; llm_mode: string; accounts: User[] }
+export type Session = { user: User; csrf: string }
+export type Evidence = { id: string; title: string; text: string }
+export type Item = { category: 'laptop' | 'monitor' | 'keyboard' | 'mouse' | 'dock'; role: 'general' | 'developer' | 'designer'; quantity: number }
+export type Intent = { items: Item[]; budget: number | null; max_days: number | null }
+export type Line = { product_id: string; name: string; category: string; role: string; source: string; quantity: number; unit_price: number; total: number; supplier: string; lead_days: number }
+export type Product = { id: string; name: string; category: string; price: number; ram: number; ssd: number; gpu: boolean; lead_days: number; supplier: string; stock: number; internal: number }
+export type Message = { role: string; text: string; response?: ChatResponse }
+export type ProcurementRequest = { id: string; owner: string; department: string; version: number; status: string; updated: string; data: { intent: Intent; quote: { lines: Line[]; total: number; budget: number | null; department_remaining: number; ready: boolean; blockers: string[]; citations: Evidence[]; retrieved_passages?: Evidence[] }; trace: { step: string; detail: string }[]; history: Message[] } }
+export type ChatResponse = { kind: string; message: string; request?: ProcurementRequest; products?: Product[]; citations?: Evidence[]; mode?: string; elapsed_ms?: number }
+export type Activity = { id: number; actor: string; request_id: string; event: string; created: string }
+export type Metrics = { runs: number; successes: number; average_ms: number }

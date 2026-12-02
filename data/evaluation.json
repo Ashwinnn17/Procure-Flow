@@ -1,0 +1,17 @@
+[
+ {"message":"5 developer laptops within ₹3 lakh","kind":"proposal","status":"pending_approval","total":96000},
+ {"message":"10 monitors within ₹1.5 lakh","kind":"proposal","status":"pending_approval","total":75000},
+ {"message":"2 designer laptops within ₹2 lakh","kind":"proposal","status":"pending_approval","total":96000},
+ {"message":"5 developer laptops within ₹1000","kind":"proposal","status":"needs_information"},
+ {"message":"5 developer laptops","kind":"proposal","status":"needs_information"},
+ {"message":"2 keyboards within ₹0","kind":"proposal","status":"pending_approval","total":0},
+ {"message":"Onboard 3 developers within ₹4 lakh","kind":"proposal","status":"pending_approval","total":0},
+ {"message":"Compare monitors","kind":"compare"},
+ {"message":"Any spare keyboards in stock?","kind":"stock"},
+ {"message":"What is the supplier policy?","kind":"policy","citation":"POL-001"},
+ {"message":"What are the developer laptop standards?","kind":"policy","citation":"POL-002"},
+ {"message":"What is the budget policy?","kind":"policy","citation":"POL-004"},
+ {"message":"Track my request","kind":"clarification"},
+ {"message":"Buy 3 printers for 5000","kind":"clarification"},
+ {"message":"Approve this purchase","kind":"clarification"}
+]
