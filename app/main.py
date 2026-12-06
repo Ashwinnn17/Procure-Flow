@@ -205,6 +205,35 @@ async def decision(rid: str,body: Decision,user=Depends(authenticate)):
     await graph.ainvoke(Command(resume={'actor':user['id'],'decision':body.decision}),config)
     return request_detail(rid,user)
 
+@app.post('/api/requests/{rid}/undo-decision')
+def undo_decision(rid: str,body: VersionInput,user=Depends(authenticate)):
+    if user['role']!='approver':
+        raise HTTPException(403,'Only the approver who made the decision can undo it.')
+    with db() as con:
+        # Serialize against submission and revision; re-read inside the transaction.
+        con.execute('BEGIN IMMEDIATE')
+        req=get_request(con,rid)
+        authorize(req,user)
+        if req['version']!=body.version:
+            raise HTTPException(409,'Request version changed. Reload it.')
+        if req['status'] not in ('approved','rejected'):
+            raise HTTPException(409,'Only an approval or rejection before submission can be undone.')
+        if req['owner']==user['id'] or req['data'].get('reviewed_by')!=user['id']:
+            raise HTTPException(403,'Only the independent approver who made the decision can undo it.')
+        previous=req['status']
+        req['version']+=1
+        req['status']='pending_approval'
+        req['data'].pop('approved_version',None)
+        req['data'].pop('reviewed_by',None)
+        detail=f'{user["name"]} undid the {"approval" if previous=="approved" else "rejection"} of version {body.version}. Version {req["version"]} awaits independent review; proposal items and totals are unchanged.'
+        req['data'].setdefault('trace',[]).append(dict(step='Decision undone',detail=detail))
+        req['data']['history']=(req['data'].get('history',[])+[dict(role='assistant',text=detail)])[-60:]
+        save_request(con,req)
+        audit(con,user['id'],rid,detail)
+    # A new version uses a fresh LangGraph thread. The decision endpoint creates
+    # its interrupt on demand, including after a process restart.
+    return req
+
 @app.post('/api/requests/{rid}/submit')
 async def submit(rid: str,body: VersionInput,user=Depends(authenticate)):
     request_detail(rid,user)  # Ownership/role checked before invoking the service.

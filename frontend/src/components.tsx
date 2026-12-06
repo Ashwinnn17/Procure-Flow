@@ -14,9 +14,11 @@ export function RequestView({ req, user, disabled, action, revise }: { req: Proc
     <div className="review"><strong>Human review</strong><p>Review this version and its policy evidence. Revisions invalidate prior approval. Submission is simulated; no real order is placed.</p><div className="row">
       {user.role === 'approver' && req.owner !== user.id && req.status === 'pending_approval' && <><button disabled={disabled} onClick={() => action('approve')}>Approve version {req.version}</button><button className="secondary" disabled={disabled} onClick={() => action('reject')}>Reject version {req.version}</button></>}
       {req.status === 'approved' && <button disabled={disabled} onClick={() => action('submit')}>Submit approved request</button>}
+      {user.role === 'approver' && req.owner !== user.id && req.data.reviewed_by === user.id && ['approved', 'rejected'].includes(req.status) && <button className="secondary" disabled={disabled} onClick={() => action('undo')}>{req.status === 'approved' ? 'Undo approval' : 'Undo rejection'}</button>}
       {revise && req.owner === user.id && req.status !== 'submitted' && <button className="secondary" disabled={disabled} onClick={revise}>Revise in Assistant</button>}
       <button className="secondary" onClick={download}>Download structured response</button></div>
       {req.status === 'submitted' && <p className="success">Simulated submission recorded. Budget and stock reserved.</p>}
+      {['approved', 'rejected'].includes(req.status) && <p className="muted">Before submission, the original approver can undo this decision. Undo creates a new version awaiting review; items and totals stay unchanged.</p>}
       {user.role === 'requester' && req.status === 'pending_approval' && <p className="muted">Waiting for an independent approver.</p>}
     </div>
     <details><summary>Policy evidence</summary><h3>Enforced rules</h3><EvidenceList items={q.citations}/><h3>Retrieved passages</h3><EvidenceList items={q.retrieved_passages ?? []}/></details>

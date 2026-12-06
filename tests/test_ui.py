@@ -14,6 +14,10 @@ def test_streamlit_request_review_submit(client,monkeypatch):
     app.sidebar.selectbox[0].set_value(manager).run()
     app.sidebar.radio[0].set_value('Requests & approvals').run()
     next(b for b in app.button if b.label=='Approve this version').click().run()
+    next(b for b in app.button if b.label=='Undo approval').click().run()
+    next(b for b in app.button if b.label=='Reject this version').click().run()
+    next(b for b in app.button if b.label=='Undo rejection').click().run()
+    next(b for b in app.button if b.label=='Approve this version').click().run()
     next(b for b in app.button if b.label=='Submit approved request').click().run()
     assert not app.exception and app.success
     app.sidebar.radio[0].set_value('Catalogue').run()

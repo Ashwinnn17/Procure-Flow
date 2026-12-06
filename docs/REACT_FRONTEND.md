@@ -72,6 +72,12 @@ This is a compiled serving path, not a claim of production readiness. No public 
 
 ## Conversations and recovery
 
+Requests & approvals supports clicking anywhere in a request row to select it; the reference button remains keyboard accessible. The selected row is highlighted.
+
+The original independent reviewer can use **Undo approval** or **Undo rejection** before submission. `POST /api/requests/{rid}/undo-decision` accepts `{ "version": N }` and returns the updated request. The backend serializes this change against submission/revision, clears the reviewer and approval, increments the version, and returns the same proposal to `pending_approval`. Old-version decisions, submissions, and repeated undo calls fail with 409. The new version gets a fresh approval checkpoint when next reviewed, including after a restart. Submitted requests cannot be undone. This is a backend workflow addition, not just a visual change; no database migration is required.
+
+Undo records an audit event and adds history/trace entries. React's shared request component shows the updated status/version and actions in both request details and Assistant; JSON downloads use the current record. Activity displays the audit event when opened. Streamlit has the same undo controls. Undo does not change quantities, prices, stock, budget or chat-run metrics. Other browser sessions must reload to see changes; stale operations remain protected by backend version checks.
+
 Conversations are tab-memory state and disappear on sign-out/reload. Saved requests, history, versions, activity, and approvals persist in the backend. There is no invented server conversation endpoint: React assigns local conversation IDs, retains request IDs, and forwards unresolved clarification context within the existing 4,000-character chat contract. For long clarification exchanges, use the structured form. Gemini and retrieval configuration are unchanged.
 
 Navigation generations prevent old responses from replacing a newly selected conversation/request. Mutations are never automatically retried. Buttons are disabled while a mutation runs. After a timeout, network failure, or server error with an uncertain write outcome, the user must fetch current status before another mutation. A new-request timeout has no known ID, so reconciliation loads the request list. A timed-out server operation may still finish after that read; check the list carefully before creating again. End-to-end idempotency for creation is not available in the existing API.

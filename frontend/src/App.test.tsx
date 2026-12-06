@@ -132,3 +132,52 @@ it('does not overwrite a newly selected request with an older approval response'
   expect(screen.getByRole('heading',{name:second.id})).toBeInTheDocument()
   expect(screen.queryByRole('button',{name:'Submit approved request'})).not.toBeInTheDocument()
 })
+it('selects a request by clicking a non-reference cell and retains keyboard selection', async () => {
+  const second = {...req,id:'PR-ABCD1234',owner:'priya'}
+  const base = mocked.getMockImplementation()!
+  mocked.mockImplementation(async (path, method, body) => path === '/requests' ? [req,second] : base(path,method,body))
+  const u = await start()
+  await u.click(screen.getByRole('button',{name:/Requests & approvals/}))
+  await u.click(await screen.findByRole('cell',{name:'priya'}))
+  expect(screen.getByRole('heading',{name:second.id})).toBeInTheDocument()
+  expect(screen.getByRole('button',{name:second.id})).toHaveAttribute('aria-pressed','true')
+  screen.getByRole('button',{name:req.id}).focus()
+  await u.keyboard('{Enter}')
+  expect(screen.getByRole('heading',{name:req.id})).toBeInTheDocument()
+})
+it.each(['approved','rejected'])('undoes an %s decision and updates the list and review controls', async status => {
+  const reviewed = {...req,status,data:{...req.data,reviewed_by:'manager'}}
+  const reopened = {...req,version:2}
+  const base = mocked.getMockImplementation()!
+  mocked.mockImplementation(async (path,method,body) => {
+    if (path === '/session') return {user:{...user,id:'manager',role:'approver'},csrf:'x'}
+    if (path === '/requests') return [reviewed]
+    if (path.endsWith('/undo-decision')) {
+      expect(method).toBe('POST')
+      expect(body).toEqual({version:1})
+      return reopened
+    }
+    return base(path,method,body)
+  })
+  const u = await start()
+  await u.click(screen.getByRole('button',{name:/Requests & approvals/}))
+  const button = await screen.findByRole('button',{name:status === 'approved' ? 'Undo approval' : 'Undo rejection'})
+  await u.dblClick(button)
+  await screen.findByRole('button',{name:'Approve version 2'})
+  expect(screen.queryByRole('button',{name:'Submit approved request'})).not.toBeInTheDocument()
+  expect(screen.queryByRole('button',{name:/Undo (approval|rejection)/})).not.toBeInTheDocument()
+  expect(screen.getAllByText('pending approval')).toHaveLength(2)
+  expect(mocked.mock.calls.filter(c => c[0].endsWith('/undo-decision'))).toHaveLength(1)
+})
+it.each(['requester','another-reviewer','submitted'])('hides undo for %s', async scenario => {
+  const base = mocked.getMockImplementation()!
+  mocked.mockImplementation(async (path,method,body) => {
+    if (path === '/session') return {user:scenario === 'requester' ? user : {...user,id:'manager',role:'approver'},csrf:'x'}
+    if (path === '/requests') return [{...req,status:scenario === 'submitted' ? 'submitted' : 'approved',data:{...req.data,reviewed_by:scenario === 'another-reviewer' ? 'other' : 'manager'}}]
+    return base(path,method,body)
+  })
+  const u = await start()
+  await u.click(screen.getByRole('button',{name:/Requests & approvals/}))
+  await screen.findByRole('heading',{name:req.id})
+  expect(screen.queryByRole('button',{name:/Undo (approval|rejection)/})).not.toBeInTheDocument()
+})

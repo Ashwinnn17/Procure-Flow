@@ -72,6 +72,10 @@ def render_request(req):
             if api('POST',f"/api/requests/{req['id']}/decision",{'version':req['version'],'decision':'approve'}): st.rerun()
         if no.button('Reject this version',key='reject'+req['id']):
             if api('POST',f"/api/requests/{req['id']}/decision",{'version':req['version'],'decision':'reject'}): st.rerun()
+    if user['role']=='approver' and req['owner']!=user['id'] and req['data'].get('reviewed_by')==user['id'] and req['status'] in ('approved','rejected'):
+        st.caption('Undo creates a new version awaiting review, keeping the same items and totals.')
+        if st.button('Undo approval' if req['status']=='approved' else 'Undo rejection',key='undo'+req['id']):
+            if api('POST',f"/api/requests/{req['id']}/undo-decision",{'version':req['version']}): st.rerun()
     if req['status']=='approved':
         if st.button('Submit approved request',type='primary',key='submit'+req['id']):
             if api('POST',f"/api/requests/{req['id']}/submit",{'version':req['version']}): st.rerun()
