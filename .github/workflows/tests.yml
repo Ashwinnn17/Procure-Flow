@@ -16,8 +16,8 @@ jobs:
       APP_MODE: demo
       LLM_MODE: demo
       RETRIEVAL_MODE: local
-      DATABASE_URL: sqlite:///${{ runner.temp }}/procureflow-ci.sqlite3
-      CHECKPOINT_PATH: ${{ runner.temp }}/procureflow-ci-checkpoints.sqlite3
+      DATABASE_URL: 'sqlite:///:memory:'
+      CHECKPOINT_PATH: ':memory:'
       ENTERPRISE_URL: ''
       GEMINI_API_KEY: ''
       GROQ_API_KEY: ''
@@ -34,6 +34,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Configure temporary SQLite paths
+        shell: bash
+        run: |
+          printf 'DATABASE_URL=sqlite:///%s/procureflow-ci.sqlite3\nCHECKPOINT_PATH=%s/procureflow-ci-checkpoints.sqlite3\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
