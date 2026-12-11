@@ -66,6 +66,8 @@ scripts/             Indexing, connection checks and evaluation
 
 ## Verification
 
+Pushes and pull requests run the offline CI pipeline: backend tests, both evaluations, frontend tests, typecheck/build and isolated Playwright tests. See [docs/CI.md](docs/CI.md) for runtime requirements, isolation, artifacts and local reproduction.
+
 See [docs/VALIDATION.md](docs/VALIDATION.md) for measured results and untested integrations. Run `python -m pytest -q` after installing `requirements-dev.txt`. Run `python -m scripts.evaluate` for an isolated offline evaluation, or `python -m scripts.evaluate --live` after configuring a real model (consumes quota). The small fixture suite is a regression check, not a claim of general model accuracy.
 
 ## Engineering boundaries

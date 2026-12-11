@@ -1,13 +1,88 @@
-name: Tests
+name: Offline checks
 on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: offline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    name: Backend, evaluations, React and browser
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+      APP_MODE: demo
+      LLM_MODE: demo
+      RETRIEVAL_MODE: local
+      DATABASE_URL: sqlite:///${{ runner.temp }}/procureflow-ci.sqlite3
+      CHECKPOINT_PATH: ${{ runner.temp }}/procureflow-ci-checkpoints.sqlite3
+      ENTERPRISE_URL: ''
+      GEMINI_API_KEY: ''
+      GROQ_API_KEY: ''
+      ELASTICSEARCH_URL: ''
+      ELASTICSEARCH_API_KEY: ''
+      REQUESTER_TOKEN: demo-requester
+      SECOND_REQUESTER_TOKEN: demo-colleague
+      APPROVER_TOKEN: demo-approver
+      ENTERPRISE_TOKEN: demo-enterprise
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      PF_PYTHON: python
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
-      - run: python -m pytest -q
-      - run: python -m scripts.evaluate
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Install locked frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Install Chromium and system dependencies
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Backend tests
+        run: python -m pytest -q --junitxml=test-results/ci/backend.xml
+      - name: Original offline evaluation
+        run: python -m scripts.evaluate --output test-results/ci/original-offline.json
+      - name: Expanded offline evaluation
+        run: python -m scripts.evaluate_suite --output test-results/ci/expanded-offline.json
+      - name: Frontend tests
+        working-directory: frontend
+        run: npm test
+      - name: TypeScript check
+        working-directory: frontend
+        run: npm run check
+      - name: React production build
+        working-directory: frontend
+        run: npm run build
+      - name: Offline browser tests against isolated backend
+        timeout-minutes: 5
+        working-directory: frontend
+        run: npx playwright test
+      - name: Upload offline failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-failures-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            test-results/ci/backend.xml
+            test-results/ci/original-offline.json
+            test-results/ci/expanded-offline.json
+            test-results/react-browser/**/*.png
+            test-results/react-browser/**/*.md
