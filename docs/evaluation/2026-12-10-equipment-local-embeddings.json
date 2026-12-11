@@ -1,0 +1,139 @@
+{
+  "kind": "Local embedding diagnostic; not Elasticsearch validation",
+  "date": "2026-12-10T21:17:32.534911+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "source_sha256": "b5eedce0e92e26509d261faca602f593cb9bb6b6fcae5f16eb5fe5d871bfcfab",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "not accessed",
+  "provider_token_usage": "unavailable",
+  "limitations": [
+    "Elasticsearch stopped; these vectors were computed from source policy title and text with the configured cached encoder, not read from the index.",
+    "No BM25 scores or indexed fusion results measured in this diagnostic.",
+    "Regression queries, not held-out evidence."
+  ],
+  "results": [
+    {
+      "query": "general keyboard role standards",
+      "cosines": {
+        "POL-001": 0.10627363116329129,
+        "POL-002": 0.41641923086948446,
+        "POL-003": 0.12793790943130287,
+        "POL-004": 0.010512616684796165,
+        "POL-005": 0.17685987581329438,
+        "POL-006": 0.2878664344617845,
+        "POL-007": 0.06963479922317384
+      }
+    },
+    {
+      "query": "supplier budget approval inventory delivery",
+      "cosines": {
+        "POL-001": 0.542029836549403,
+        "POL-002": 0.11973390350193129,
+        "POL-003": 0.5219774099965825,
+        "POL-004": 0.5034643246863206,
+        "POL-005": 0.6124584699430946,
+        "POL-006": 0.2619303794705773,
+        "POL-007": 0.48270723708302116
+      }
+    },
+    {
+      "query": "keyboard equipment scope",
+      "cosines": {
+        "POL-001": 0.19933288437243796,
+        "POL-002": 0.15663773237863346,
+        "POL-003": 0.2830512921454513,
+        "POL-004": 0.015544478378329823,
+        "POL-005": 0.08807234190288325,
+        "POL-006": 0.5886558711141361,
+        "POL-007": 0.014728402914125787
+      }
+    },
+    {
+      "query": "mouse equipment scope",
+      "cosines": {
+        "POL-001": 0.1934507411446245,
+        "POL-002": 0.08744379392377809,
+        "POL-003": 0.24768654892945277,
+        "POL-004": 0.024872876163801256,
+        "POL-005": 0.11698942922803951,
+        "POL-006": 0.5741264228532464,
+        "POL-007": 0.0328753849715758
+      }
+    },
+    {
+      "query": "monitor equipment scope",
+      "cosines": {
+        "POL-001": 0.24745767328675478,
+        "POL-002": 0.10327323678814408,
+        "POL-003": 0.25223741839266745,
+        "POL-004": 0.04828270219163212,
+        "POL-005": 0.14753936736387316,
+        "POL-006": 0.602596451680489,
+        "POL-007": 0.02418457912671735
+      }
+    },
+    {
+      "query": "dock equipment scope",
+      "cosines": {
+        "POL-001": 0.19148037569629703,
+        "POL-002": -0.001845678332357651,
+        "POL-003": 0.2589194280863669,
+        "POL-004": 0.07373561287032432,
+        "POL-005": 0.07676807215694699,
+        "POL-006": 0.5042484375596425,
+        "POL-007": 0.0019258102067104248
+      }
+    },
+    {
+      "query": "What equipment policy applies to keyboards?",
+      "cosines": {
+        "POL-001": 0.2728643251039504,
+        "POL-002": 0.25015725873434363,
+        "POL-003": 0.3791799730061196,
+        "POL-004": 0.15172652033409811,
+        "POL-005": 0.2576100528953173,
+        "POL-006": 0.4173675045073517,
+        "POL-007": 0.158882032981764
+      }
+    },
+    {
+      "query": "Are mice supported equipment?",
+      "cosines": {
+        "POL-001": 0.15100374142043382,
+        "POL-002": 0.1128224962867806,
+        "POL-003": 0.17575562516806198,
+        "POL-004": 0.056479294325075674,
+        "POL-005": 0.14500111170746502,
+        "POL-006": 0.46070969839395903,
+        "POL-007": 0.07150081940277579
+      }
+    },
+    {
+      "query": "What is the monitor equipment policy?",
+      "cosines": {
+        "POL-001": 0.3489557196137337,
+        "POL-002": 0.19472456320187997,
+        "POL-003": 0.3433130729546728,
+        "POL-004": 0.22064963807648294,
+        "POL-005": 0.3099614603406601,
+        "POL-006": 0.4914490514851679,
+        "POL-007": 0.18644487444968275
+      }
+    },
+    {
+      "query": "Are docking stations supported?",
+      "cosines": {
+        "POL-001": 0.12506472598987398,
+        "POL-002": 0.07908402976702203,
+        "POL-003": 0.09259783892874318,
+        "POL-004": 0.09668382399035647,
+        "POL-005": 0.026159098416770686,
+        "POL-006": 0.4014476510312064,
+        "POL-007": 0.012520887748891818
+      }
+    }
+  ]
+}

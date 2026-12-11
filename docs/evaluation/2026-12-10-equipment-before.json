@@ -1,0 +1,20 @@
+{
+  "kind": "Elasticsearch relevance regression/calibration",
+  "date": "2026-12-10T21:12:32.816950+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "source_sha256": "af14f1126903c2814d578e94117f7118051b1fb39883a788920203acb5190212",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "not accessed",
+  "provider_token_usage": "unavailable",
+  "limitations": [
+    "Regression/calibration queries; not held-out evidence.",
+    "Raw searches reproduce the original ungated candidate queries.",
+    "Query text here is explicit fixture input; live interpreter rewrites are recorded separately by evaluate_suite."
+  ],
+  "passed": false,
+  "error_type": "ConnectTimeout",
+  "cause_type": "ConnectTimeout"
+}

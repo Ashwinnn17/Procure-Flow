@@ -1,4 +1,8 @@
-"""Check required connections without modifying enterprise records."""
+"""Check required connections without modifying enterprise records.
+
+For strict HTTPS, policy-content, encoder inference, BM25/kNN and planning
+retrieval checks, run python -m scripts.check_retrieval (no local fallback).
+"""
 import asyncio
 import os
 from app.store import db

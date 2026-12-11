@@ -1,0 +1,26 @@
+{
+  "kind": "Creation idempotency: isolated PostgreSQL, offline interpreter",
+  "date": "2026-12-10T21:57:41.414700+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "source_sha256": "db54f20940155fd615f840eaf8495aefe19b0cf6254ee716eb2f9ade8ecf62cb",
+  "provider": "demo",
+  "model": null,
+  "retrieval_mode": "local",
+  "database_mode": "PostgreSQL isolated schema on configured server",
+  "provider_token_usage": "unavailable",
+  "passed": true,
+  "isolation": {
+    "database_mode": "PostgreSQL isolated schema",
+    "schema": "pf_validation_b485cb9ff496488cb58e8d248ff65899",
+    "application_records_preserved": true,
+    "cleaned_up": true
+  },
+  "migration_preserved_existing_rows": true,
+  "checks": {
+    "restart_exact_replay": true,
+    "concurrent_process_replay": true,
+    "one_proposal_per_operation": true,
+    "migration_preserved_existing_rows": true
+  }
+}
