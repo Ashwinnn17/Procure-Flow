@@ -34,6 +34,9 @@ export default function App() {
   const [uncertain, setUncertain] = useState<{ rid?: string }>()
   const [refresh, setRefresh] = useState(0)
   const epoch = useRef(0)
+  // Preserve an operation key across failed/ambiguous attempts. A new
+  // conversation, changed payload or successful next operation gets a new key.
+  const creationKeys = useRef(new Map<string, string>())
   const active = conversations.find(c => c.id === conversationId)!
   const req = page === 'Assistant' ? active.request : selected
 
@@ -100,8 +103,13 @@ export default function App() {
     if (busyRef.current || uncertain) return
     busyRef.current = true; setBusy(true); setError(''); setNotice('')
     const generation = epoch.current
+    const creation = method === 'POST' && !rid && (path === '/chat' || path === '/requests')
+    const identity = JSON.stringify([session?.user.id, conversationId, path, body])
+    let key = creation ? creationKeys.current.get(identity) : undefined
+    if (creation && !key) { key = crypto.randomUUID(); creationKeys.current.set(identity, key) }
     try {
-      const data = await api<T>(path, method, body)
+      const data = key ? await api<T>(path, method, body, key) : await api<T>(path, method, body)
+      if (creation) creationKeys.current.delete(identity)
       if (epoch.current === generation) handle(data)
       else setNotice('The previous operation finished. Reopen its request from Requests & approvals to see the latest result.')
     } catch (e) {
@@ -121,12 +129,11 @@ export default function App() {
   }
   function chat() {
     const text = message.trim(); if (!text) return
-    // No conversation endpoint exists: carry only the unresolved clarification exchange.
-    const previous = active.clarification ? active.messages.slice(-6).map(m => `${m.role}: ${m.text}`).join('\n') : ''
-    const combined = previous ? `Clarification context:\n${previous}\nLatest user reply: ${text}` : text
-    if (combined.length > 4000) { setError('Clarification context exceeds 4,000 characters. Use the structured form or start a new conversation.'); return }
+    // Only user statements can supply requirements; assistant examples are display-only.
+    const context = active.clarification ? active.messages.filter(m => m.role === 'user').slice(-6).map(m => m.text) : []
+    if (text.length + context.reduce((sum, value) => sum + value.length, 0) > 4000) { setError('Clarification context exceeds 4,000 characters. Use the structured form or start a new conversation.'); return }
     const editable = active.request && session?.user.role === 'requester' && active.request.owner === session.user.id
-    void mutate('/chat', 'POST', { message: combined, ...(editable ? { request_id: active.request!.id, expected_version: active.request!.version } : {}) }, data => response(data, text), active.request?.id)
+    void mutate('/chat', 'POST', { message: text, clarification_context: context, ...(editable ? { request_id: active.request!.id, expected_version: active.request!.version } : {}) }, data => response(data, text), active.request?.id)
   }
   function structured(body: Intent) {
     const current = active.request

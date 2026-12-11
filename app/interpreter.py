@@ -6,6 +6,8 @@ import re
 from decimal import Decimal
 import httpx
 from .models import Intent
+from .requirements import user_context, validate_requirements
+from .provider_retry import retry_delay
 
 WORDS = dict(zip('zero one two three four five six seven eight nine ten eleven twelve'.split(),range(13)))
 ALIASES = r'laptops?|monitors?|keyboards?|mice|mouse|docking stations?|docks?'
@@ -15,7 +17,17 @@ def category(word):
     if word in ('mice','mouse'): return 'mouse'
     return word.rstrip('s')
 
-def demo_parse(message, current=None):
+def demo_parse(message, current=None, context=None):
+    latest,history=user_context(message,context)
+    prior=current
+    if prior is None:
+        for turn in history:
+            parsed=_demo_parse(turn,prior)
+            if parsed.action=='purchase': prior=parsed.model_dump()
+    return validate_requirements(_demo_parse(latest,prior),latest,current,history)
+
+
+def _demo_parse(message, current=None):
     text = message.lower().replace(',','')
     for word,number in WORDS.items():
         text = re.sub(r'\b'+word+r'\b',str(number),text)
@@ -80,9 +92,10 @@ def strict_schema(schema):
         for value in schema: strict_schema(value)
     return schema
 
-async def interpret(message,current=None):
+async def interpret(message,current=None,context=None):
+    message,context=user_context(message,context)
     if os.getenv('LLM_MODE','demo')=='demo':
-        return demo_parse(message,current), 'demo'
+        return demo_parse(message,current,context), 'demo'
     provider=os.getenv('LLM_MODE')
     key=os.getenv('GEMINI_API_KEY' if provider=='gemini' else 'GROQ_API_KEY')
     model=os.getenv('LLM_MODEL')
@@ -99,7 +112,7 @@ Use max_days only for an explicit calendar-day duration. Unsupported equipment, 
 Policy/stock/compare questions go in question. Status reference is PR- followed by 8 hex characters if supplied. No request mutation for read-only actions.
 Missing budget may stay null for a purchase draft. Missing quantity requires clarification.''' 
     schema=strict_schema(Intent.model_json_schema())
-    user_content=json.dumps({'message':message,'current_request':current})
+    user_content=json.dumps({'message':message,'prior_user_messages':context if not current else [],'current_request':current})
     if provider=='gemini':
         from urllib.parse import quote
         url='https://generativelanguage.googleapis.com/v1beta/models/'+quote(model,safe='')+':generateContent'
@@ -115,11 +128,16 @@ Missing budget may stay null for a purchase draft. Missing quantity requires cla
         async with httpx.AsyncClient(
             timeout=httpx.Timeout(90.0, connect=10.0)
         ) as client:
-            for attempt in range(3):
+            attempts=int(os.getenv('MODEL_MAX_ATTEMPTS','3'))
+            maximum=float(os.getenv('MODEL_MAX_RETRY_WAIT_SECONDS','30'))
+            if not 1<=attempts<=5 or not 0<=maximum<=60:
+                raise ValueError('Invalid bounded provider retry configuration')
+            for attempt in range(attempts):
                 response=await client.post(url,headers=headers,json=payload)
                 if response.status_code==429 or response.status_code>=500:
-                    if attempt<2:
-                        await asyncio.sleep(0.5*2**attempt)
+                    delay=retry_delay(response,attempt,maximum)
+                    if attempt<attempts-1 and delay is not None:
+                        await asyncio.sleep(delay)
                         continue
                 response.raise_for_status()
                 body=response.json()
@@ -127,6 +145,6 @@ Missing budget may stay null for a purchase draft. Missing quantity requires cla
                     output=''.join(p.get('text','') for p in body['candidates'][0]['content']['parts'] if not p.get('thought'))
                 else:
                     output=body['choices'][0]['message']['content']
-                return Intent.model_validate_json(output),provider
+                return validate_requirements(Intent.model_validate_json(output),message,current,context),provider
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError) as exc:
         raise RuntimeError('The model service did not return a valid plan. Check model access, structured-output support and quota. Nothing was submitted; retry or use the structured form.') from exc

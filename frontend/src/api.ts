@@ -3,12 +3,12 @@ export class ApiError extends Error {
 }
 let csrf = ''
 export function setCsrf(value: string) { csrf = value }
-export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function api<T>(path: string, method = 'GET', body?: unknown, idempotencyKey?: string): Promise<T> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 120000)
   try {
     const response = await fetch('/api' + path, { method, credentials: 'same-origin', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', ...(method !== 'GET' ? { 'X-CSRF-Token': csrf } : {}) },
+      headers: { 'Content-Type': 'application/json', ...(method !== 'GET' ? { 'X-CSRF-Token': csrf } : {}), ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
     const data = await response.json().catch(() => null)
     if (!response.ok) {
