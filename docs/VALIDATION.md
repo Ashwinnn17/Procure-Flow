@@ -1,5 +1,22 @@
 # Validation report
 
+## Live verification — 13 December 2026
+
+On `main` at `85f8bed67ded24f4b995c6db666e66bddd28025d`, **all four previously blocked scenarios passed**, followed by **30/30 scenarios in one full run**. The [10 December status report](evaluation/2026-12-10-equipment-live-retry-status.json) and [attempt history](evaluation/2026-12-10-equipment-live-retry.json) identify `live-mixed-equipment`, `live-zero`, `live-policy-supplier` and `live-no-answer` as the cases that exhausted Gemini HTTP 503 retries. Onboarding had already recovered.
+
+| Run | Scenarios passed | Logical calls / cap | HTTP attempts | Service or quota blocks | Semantic failures | Skipped |
+|---|---:|---:|---:|---:|---:|---:|
+| [Targeted retry](evaluation/2026-12-13-live-retry.json) | 4/4 | 4/4 | 4 | 0 | 0 | 0 |
+| [Full suite](evaluation/2026-12-13-live-full.json) | 30/30 | 34/40 | 34 | 0 | 0 | 0 |
+
+All Gemini attempts returned HTTP 200 using `gemini-3.1-flash-lite`. Both runs spaced attempts by at least 15 seconds, allowed two attempts per interpretation and capped retry waits at 60 seconds. The full suite includes the four targeted cases and regression fixtures. These are measured regression outcomes on synthetic fixtures. They do not establish general model accuracy, future service availability or production readiness. The [offline CI workflow](CI.md) runs separately without live provider calls.
+
+Read-only connectivity checks passed for Windows PostgreSQL and Elasticsearch 9.5.2 in Ubuntu WSL with seven indexed policies and 384-dimensional cosine vectors. Both retrieval preflights passed. Each run initialized and removed its own disposable PostgreSQL schema. Application record and LangGraph checkpoint fingerprints matched before and after each run. The application schema was not migrated. Docker was unused and the `.env` checksum was unchanged.
+
+Both reports retain the WSL runner's `working_tree_dirty: true` flag. Windows Git showed a clean checkout before execution and immediately afterward, before the reports were copied into this directory. All 35 files covered by the matching source hashes were independently compared with the tested commit and matched after line-ending normalization for comparison only. This comparison covers the evaluated source set. It cannot establish the precise cause of the earlier dirty flag.
+
+**Historical evidence follows.** Each section describes its own run. Earlier failures, pending checks and rerun instructions reflect the state on that date. The 13 December results above are the latest live evaluation.
+
 ## Retrieval abstention fix — 9 December 2026
 
 The remaining no-answer regression now passes in real Elasticsearch and in the authorized targeted live run. No full live suite was run. Earlier reports remain unchanged; new evidence is linked below. All queries used to develop or tune this fix are explicitly regression/calibration cases, not untouched held-out evidence.
@@ -181,7 +198,7 @@ The deterministic suite covers ownership isolation, unauthenticated access, appr
 
 Measured offline evaluation details are in `evaluation-demo.json`. These 15 small fixtures exercise the offline parser and synthetic corpus, not live model accuracy or production reliability. The pass percentage must not be presented as an LLM benchmark.
 
-## Not verified live here
+### Live checks outstanding on 26 November 2026
 
 - Your local Elasticsearch 9.5.2 and its authentication/TLS configuration.
 - The Sentence Transformers model download and actual embedding inference.

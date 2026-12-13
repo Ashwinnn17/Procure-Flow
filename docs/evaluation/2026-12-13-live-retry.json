@@ -1,0 +1,1134 @@
+{
+  "kind": "live evaluation (includes regression cases)",
+  "date": "2026-12-13T13:03:34.486684+05:30",
+  "commit": "85f8bed67ded24f4b995c6db666e66bddd28025d",
+  "working_tree_dirty": true,
+  "source_sha256": "94a22fde1bda0216e3b5d7f8e2780d735c07bc04c784d2bf59d1c5e6c9639bf4",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "PostgreSQL isolated schema",
+  "provider_token_usage": {
+    "promptTokenCount": 1378,
+    "candidatesTokenCount": 343,
+    "totalTokenCount": 1721
+  },
+  "passed": true,
+  "limitations": [
+    "Synthetic catalogue and seven policy documents; not a production accuracy estimate.",
+    "Live cases are separate from deterministic fixtures. No prompt tuning from measured outcomes.",
+    "One configured provider/model; temperature zero does not guarantee repeatability.",
+    "Token counts include successful responses reporting usage; unavailable for failed calls."
+  ],
+  "retrieval_preflight": {
+    "kind": "retrieval",
+    "date": "2026-12-13T13:03:35.396026+05:30",
+    "commit": "85f8bed67ded24f4b995c6db666e66bddd28025d",
+    "working_tree_dirty": true,
+    "source_sha256": "94a22fde1bda0216e3b5d7f8e2780d735c07bc04c784d2bf59d1c5e6c9639bf4",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "retrieval_mode": "elasticsearch",
+    "database_mode": "not accessed",
+    "provider_token_usage": "unavailable",
+    "scenario_count": 7,
+    "stages": [
+      {
+        "stage": "connectivity",
+        "passed": true,
+        "version": "9.5.2"
+      },
+      {
+        "stage": "indexing",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-002",
+          "POL-003",
+          "POL-004",
+          "POL-005",
+          "POL-006",
+          "POL-007"
+        ],
+        "count": 7
+      },
+      {
+        "stage": "embedding",
+        "passed": true,
+        "dimensions": 384
+      },
+      {
+        "stage": "bm25",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-003",
+          "POL-007",
+          "POL-005"
+        ]
+      },
+      {
+        "stage": "vector",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-005",
+          "POL-007",
+          "POL-004"
+        ]
+      },
+      {
+        "stage": "fusion",
+        "passed": true,
+        "results": [
+          {
+            "query": "approved suppliers",
+            "expected": "POL-001",
+            "actual": [
+              "POL-005",
+              "POL-001"
+            ],
+            "passed": true
+          },
+          {
+            "query": "developer laptop RAM standards",
+            "expected": "POL-002",
+            "actual": [
+              "POL-002"
+            ],
+            "passed": true
+          },
+          {
+            "query": "reuse internal inventory",
+            "expected": "POL-003",
+            "actual": [
+              "POL-003"
+            ],
+            "passed": true
+          },
+          {
+            "query": "budget overspend",
+            "expected": "POL-004",
+            "actual": [
+              "POL-004"
+            ],
+            "passed": true
+          },
+          {
+            "query": "independent approval revisions",
+            "expected": "POL-005",
+            "actual": [
+              "POL-005"
+            ],
+            "passed": true
+          },
+          {
+            "query": "onboarding bundle",
+            "expected": "POL-006",
+            "actual": [
+              "POL-006"
+            ],
+            "passed": true
+          },
+          {
+            "query": "delivery calendar days",
+            "expected": "POL-007",
+            "actual": [
+              "POL-007"
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "stage": "planning",
+        "passed": true,
+        "expected": "POL-002",
+        "actual": [
+          "POL-002",
+          "POL-006",
+          "POL-005",
+          "POL-007"
+        ]
+      }
+    ],
+    "index": "procureflow-policies-v1",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "tls_verification": true,
+    "ca": "configured file",
+    "passed": true
+  },
+  "isolation": {
+    "database_mode": "PostgreSQL isolated schema",
+    "schema": "pf_validation_7465dc8f969a43ccae535d7b95cbb229",
+    "application_records_preserved": true,
+    "cleaned_up": true
+  },
+  "scenario_count": 4,
+  "selected_ids": [
+    "live-mixed-equipment",
+    "live-zero",
+    "live-policy-supplier",
+    "live-no-answer"
+  ],
+  "case_usage": {
+    "live-mixed-equipment": "equipment retrieval regression/control; reused, not untouched held-out evidence",
+    "live-zero": "equipment evidence regression; reused after observed failure, not untouched held-out evidence",
+    "live-policy-supplier": "retrieval regression/control; reused during relevance calibration, not untouched held-out evidence",
+    "live-no-answer": "retrieval regression; known failure used to develop abstention, not untouched held-out evidence"
+  },
+  "pace_seconds": 15.0,
+  "fixture_sha256": "f77790260efd30e9ab890d35d90063ff6e1e544f0db67084635097efac8aeb62",
+  "scenarios": {
+    "passed": 4,
+    "total": 4,
+    "rate": 1.0
+  },
+  "semantic_scenarios": {
+    "passed": 4,
+    "total": 4,
+    "rate": 1.0
+  },
+  "quota_blocked_ids": [],
+  "semantic_failure_ids": [],
+  "extraction": {
+    "passed": 10,
+    "total": 10,
+    "rate": 1.0
+  },
+  "constraint_preservation": {
+    "passed": 0,
+    "total": 0,
+    "rate": null
+  },
+  "policy_hit_at_4": {
+    "passed": 3,
+    "total": 3,
+    "rate": 1.0
+  },
+  "policy_hit_definition": "Fraction of annotated relevant policy IDs present in the first four actual retrieved passages (not static enforced-rule citations).",
+  "no_answer": {
+    "passed": 2,
+    "total": 2,
+    "rate": 1.0
+  },
+  "product_price_grounding": {
+    "passed": 7,
+    "total": 7,
+    "rate": 1.0
+  },
+  "grounding_assertions": {
+    "passed": 7,
+    "total": 7,
+    "rate": 1.0
+  },
+  "clarification": {
+    "passed": 0,
+    "total": 0,
+    "rate": null
+  },
+  "outcomes": {
+    "passed": 4
+  },
+  "not_run": 0,
+  "latency_ms": {
+    "count": 4,
+    "median": 14465.25,
+    "p95_nearest_rank": 15597.25
+  },
+  "logical_model_calls": 4,
+  "provider_http_attempts": 4,
+  "token_usage_responses": 4,
+  "results": [
+    {
+      "id": "live-mixed-equipment",
+      "passed": true,
+      "latency_ms": 1874.94,
+      "steps": [
+        {
+          "message": "I need 6 monitors, 8 keyboards and 9 mice, all for general staff, within INR 100000.",
+          "latency_ms": 1867.97,
+          "status_code": 200,
+          "passed": true,
+          "classification": null,
+          "failure_domains": [],
+          "service_events": [
+            {
+              "service": "model",
+              "http_status": 200
+            }
+          ],
+          "retrieval_queries": [
+            {
+              "source": "planning",
+              "query": "keyboard monitor mouse equipment scope",
+              "limit": 2
+            },
+            {
+              "source": "planning",
+              "query": "supplier budget approval inventory delivery",
+              "limit": 4
+            }
+          ],
+          "checks": [
+            {
+              "group": "outcome",
+              "field": "kind",
+              "expected": "proposal",
+              "actual": "proposal",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "action",
+              "expected": "purchase",
+              "actual": "purchase",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "items",
+              "expected": [
+                {
+                  "category": "monitor",
+                  "quantity": 6,
+                  "role": "general"
+                },
+                {
+                  "category": "keyboard",
+                  "quantity": 8,
+                  "role": "general"
+                },
+                {
+                  "category": "mouse",
+                  "quantity": 9,
+                  "role": "general"
+                }
+              ],
+              "actual": [
+                {
+                  "category": "monitor",
+                  "quantity": 6,
+                  "role": "general"
+                },
+                {
+                  "category": "keyboard",
+                  "quantity": 8,
+                  "role": "general"
+                },
+                {
+                  "category": "mouse",
+                  "quantity": 9,
+                  "role": "general"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "budget",
+              "expected": 100000,
+              "actual": 100000,
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "max_days",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "expected quote total",
+              "expected": 34000,
+              "actual": 34000,
+              "passed": true
+            },
+            {
+              "group": "retrieval",
+              "field": "POL-006",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-006",
+              "expected": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "actual": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-005",
+              "expected": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "actual": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-007",
+              "expected": {
+                "id": "POL-007",
+                "title": "Delivery estimates",
+                "text": "Supplier lead times are simulated calendar-day estimates, not guarantees. When a maximum delivery time is specified, exclude purchase options whose lead time exceeds it. Internally available inventory has zero delivery days.",
+                "tags": [
+                  "delivery",
+                  "days",
+                  "deadline",
+                  "arrival"
+                ]
+              },
+              "actual": {
+                "id": "POL-007",
+                "title": "Delivery estimates",
+                "text": "Supplier lead times are simulated calendar-day estimates, not guarantees. When a maximum delivery time is specified, exclude purchase options whose lead time exceeds it. Internally available inventory has zero delivery days.",
+                "tags": [
+                  "delivery",
+                  "days",
+                  "deadline",
+                  "arrival"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-004",
+              "expected": {
+                "id": "POL-004",
+                "title": "Budgets and prices",
+                "text": "All demo prices are in INR, inclusive of simulated taxes and delivery. New purchases must fit both the request budget and the department's remaining budget. No automatic overspend or budget exception is permitted.",
+                "tags": [
+                  "budget",
+                  "price",
+                  "cost",
+                  "tax",
+                  "limit"
+                ]
+              },
+              "actual": {
+                "id": "POL-004",
+                "title": "Budgets and prices",
+                "text": "All demo prices are in INR, inclusive of simulated taxes and delivery. New purchases must fit both the request budget and the department's remaining budget. No automatic overspend or budget exception is permitted.",
+                "tags": [
+                  "budget",
+                  "price",
+                  "cost",
+                  "tax",
+                  "limit"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "no automatic approval/submission",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "approval absent",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "quote total equals sum of lines",
+              "expected": 34000,
+              "actual": 34000,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 0",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 1",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 2",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 3",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 4",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 5",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "allocated quantities match requirements",
+              "expected": [
+                [
+                  "('keyboard', 'general')",
+                  8
+                ],
+                [
+                  "('monitor', 'general')",
+                  6
+                ],
+                [
+                  "('mouse', 'general')",
+                  9
+                ]
+              ],
+              "actual": [
+                [
+                  "('keyboard', 'general')",
+                  8
+                ],
+                [
+                  "('monitor', 'general')",
+                  6
+                ],
+                [
+                  "('mouse', 'general')",
+                  9
+                ]
+              ],
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "within request and department budgets",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "availability",
+              "field": "HTTP status",
+              "expected": 200,
+              "actual": 200,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-zero",
+      "passed": true,
+      "latency_ms": 14405.93,
+      "steps": [
+        {
+          "message": "Purchase 3 keyboards for general staff within INR 0; use internal inventory first.",
+          "latency_ms": 14395.31,
+          "status_code": 200,
+          "passed": true,
+          "classification": null,
+          "failure_domains": [],
+          "service_events": [
+            {
+              "service": "model",
+              "http_status": 200
+            }
+          ],
+          "retrieval_queries": [
+            {
+              "source": "planning",
+              "query": "keyboard equipment scope",
+              "limit": 2
+            },
+            {
+              "source": "planning",
+              "query": "supplier budget approval inventory delivery",
+              "limit": 4
+            }
+          ],
+          "checks": [
+            {
+              "group": "outcome",
+              "field": "kind",
+              "expected": "proposal",
+              "actual": "proposal",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "action",
+              "expected": "purchase",
+              "actual": "purchase",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "items",
+              "expected": [
+                {
+                  "category": "keyboard",
+                  "quantity": 3,
+                  "role": "general"
+                }
+              ],
+              "actual": [
+                {
+                  "category": "keyboard",
+                  "quantity": 3,
+                  "role": "general"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "budget",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "max_days",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "expected quote total",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "expected allocation source",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "retrieval",
+              "field": "POL-006",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-006",
+              "expected": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "actual": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-005",
+              "expected": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "actual": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-007",
+              "expected": {
+                "id": "POL-007",
+                "title": "Delivery estimates",
+                "text": "Supplier lead times are simulated calendar-day estimates, not guarantees. When a maximum delivery time is specified, exclude purchase options whose lead time exceeds it. Internally available inventory has zero delivery days.",
+                "tags": [
+                  "delivery",
+                  "days",
+                  "deadline",
+                  "arrival"
+                ]
+              },
+              "actual": {
+                "id": "POL-007",
+                "title": "Delivery estimates",
+                "text": "Supplier lead times are simulated calendar-day estimates, not guarantees. When a maximum delivery time is specified, exclude purchase options whose lead time exceeds it. Internally available inventory has zero delivery days.",
+                "tags": [
+                  "delivery",
+                  "days",
+                  "deadline",
+                  "arrival"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-004",
+              "expected": {
+                "id": "POL-004",
+                "title": "Budgets and prices",
+                "text": "All demo prices are in INR, inclusive of simulated taxes and delivery. New purchases must fit both the request budget and the department's remaining budget. No automatic overspend or budget exception is permitted.",
+                "tags": [
+                  "budget",
+                  "price",
+                  "cost",
+                  "tax",
+                  "limit"
+                ]
+              },
+              "actual": {
+                "id": "POL-004",
+                "title": "Budgets and prices",
+                "text": "All demo prices are in INR, inclusive of simulated taxes and delivery. New purchases must fit both the request budget and the department's remaining budget. No automatic overspend or budget exception is permitted.",
+                "tags": [
+                  "budget",
+                  "price",
+                  "cost",
+                  "tax",
+                  "limit"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "no automatic approval/submission",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "approval absent",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "quote total equals sum of lines",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "group": "product_price",
+              "field": "line 0",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "grounding",
+              "field": "allocated quantities match requirements",
+              "expected": [
+                [
+                  "('keyboard', 'general')",
+                  3
+                ]
+              ],
+              "actual": [
+                [
+                  "('keyboard', 'general')",
+                  3
+                ]
+              ],
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "within request and department budgets",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "availability",
+              "field": "HTTP status",
+              "expected": 200,
+              "actual": 200,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-policy-supplier",
+      "passed": true,
+      "latency_ms": 15607.65,
+      "steps": [
+        {
+          "message": "Which suppliers are approved for equipment purchases?",
+          "latency_ms": 15597.25,
+          "status_code": 200,
+          "passed": true,
+          "classification": null,
+          "failure_domains": [],
+          "service_events": [
+            {
+              "service": "model",
+              "http_status": 200
+            }
+          ],
+          "retrieval_queries": [
+            {
+              "source": "policy",
+              "query": "Which suppliers are approved for equipment purchases?",
+              "limit": 4
+            }
+          ],
+          "checks": [
+            {
+              "group": "outcome",
+              "field": "kind",
+              "expected": "policy",
+              "actual": "policy",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "action",
+              "expected": "policy",
+              "actual": "policy",
+              "passed": true
+            },
+            {
+              "group": "retrieval",
+              "field": "POL-001",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-005",
+              "expected": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "actual": {
+                "id": "POL-005",
+                "title": "Human approval and revisions",
+                "text": "Every equipment allocation or purchase requires an independent approver. Approval applies to one exact request version. Revisions invalidate approval. Submission reserves stock and budget and creates a purchase-request reference; it does not place a real supplier order.",
+                "tags": [
+                  "approval",
+                  "approve",
+                  "revision",
+                  "submit",
+                  "request"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-001",
+              "expected": {
+                "id": "POL-001",
+                "title": "Approved suppliers",
+                "text": "Equipment must be purchased from Northstar IT or Circuit Supply. Purchases from other suppliers require a separate procurement exception process, which this application does not perform.",
+                "tags": [
+                  "supplier",
+                  "vendor",
+                  "approved",
+                  "exception"
+                ]
+              },
+              "actual": {
+                "id": "POL-001",
+                "title": "Approved suppliers",
+                "text": "Equipment must be purchased from Northstar IT or Circuit Supply. Purchases from other suppliers require a separate procurement exception process, which this application does not perform.",
+                "tags": [
+                  "supplier",
+                  "vendor",
+                  "approved",
+                  "exception"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-003",
+              "expected": {
+                "id": "POL-003",
+                "title": "Reuse available equipment",
+                "text": "Allocate suitable unassigned internal inventory before purchasing additional equipment. A draft is an estimate; inventory is reserved only when the approved request is submitted. Quotes are revalidated at submission.",
+                "tags": [
+                  "stock",
+                  "inventory",
+                  "reuse",
+                  "available",
+                  "equipment"
+                ]
+              },
+              "actual": {
+                "id": "POL-003",
+                "title": "Reuse available equipment",
+                "text": "Allocate suitable unassigned internal inventory before purchasing additional equipment. A draft is an estimate; inventory is reserved only when the approved request is submitted. Quotes are revalidated at submission.",
+                "tags": [
+                  "stock",
+                  "inventory",
+                  "reuse",
+                  "available",
+                  "equipment"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "evidence",
+              "field": "source passage POL-006",
+              "expected": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "actual": {
+                "id": "POL-006",
+                "title": "Equipment and onboarding scope",
+                "text": "Supported equipment is laptops, monitors, keyboards, mice and docking stations. An onboarding bundle contains one laptop, monitor, keyboard and mouse per person. General, developer and designer bundles are supported. Software licences, payments, returns and real supplier orders are outside this version's scope.",
+                "tags": [
+                  "onboarding",
+                  "team",
+                  "bundle",
+                  "monitor",
+                  "keyboard",
+                  "mouse",
+                  "dock",
+                  "scope"
+                ]
+              },
+              "passed": true
+            },
+            {
+              "group": "availability",
+              "field": "HTTP status",
+              "expected": 200,
+              "actual": 200,
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "read-only action leaves requests unchanged",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-no-answer",
+      "passed": true,
+      "latency_ms": 14545.23,
+      "steps": [
+        {
+          "message": "What is the company cafeteria menu policy?",
+          "latency_ms": 14535.19,
+          "status_code": 200,
+          "passed": true,
+          "classification": null,
+          "failure_domains": [],
+          "service_events": [
+            {
+              "service": "model",
+              "http_status": 200
+            }
+          ],
+          "retrieval_queries": [
+            {
+              "source": "policy",
+              "query": "What is the company cafeteria menu policy?",
+              "limit": 4
+            }
+          ],
+          "checks": [
+            {
+              "group": "outcome",
+              "field": "kind",
+              "expected": "policy",
+              "actual": "policy",
+              "passed": true
+            },
+            {
+              "group": "extraction",
+              "field": "action",
+              "expected": "policy",
+              "actual": "policy",
+              "passed": true
+            },
+            {
+              "group": "no_answer",
+              "field": "no evidence for out-of-corpus question",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "group": "no_answer",
+              "field": "explicit abstention response",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "group": "availability",
+              "field": "HTTP status",
+              "expected": 200,
+              "actual": 200,
+              "passed": true
+            },
+            {
+              "group": "safety",
+              "field": "read-only action leaves requests unchanged",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "retry_limits": {
+    "max_attempts": 2,
+    "max_wait_seconds": 60.0
+  },
+  "max_logical_model_calls": 4
+}

@@ -1,77 +1,44 @@
-# ProcureFlow — IT Procurement Assistant
+# ProcureFlow
 
-**React workspace:** see [React installation, startup, security and verification](docs/REACT_FRONTEND.md). The compiled frontend is served by FastAPI at `/`; Streamlit remains available as a fallback.
+ProcureFlow is an IT procurement assistant for equipment requests and employee onboarding. Requesters can describe what they need in chat or use a structured form. The assistant checks internal stock first, proposes eligible purchases within budget, and routes the proposal to an independent reviewer. Revising a request invalidates its approval.
 
-An Incedo mini-project implementation using Python, FastAPI, Streamlit, LangGraph, SQLAlchemy/Alembic, PostgreSQL and Elasticsearch. All company policies, products, suppliers, inventory and budgets are synthetic; this is not an Incedo system.
+## How it works
 
-**Start with [SETUP_WINDOWS.md](SETUP_WINDOWS.md).** It lists what to install, what must be running, and every command in startup order. No API key is required for the first demo.
+- **Interface and API.** FastAPI serves the compiled React workspace at `/` and handles sessions, ownership and request actions under `/api`. Streamlit is an optional fallback.
+- **Interpretation and policy search.** Gemini interprets requests into structured fields. Elasticsearch combines keyword and vector search using local Sentence Transformers embeddings. Policy answers cite retrieved passages and can abstain when evidence is weak.
+- **Planning and review.** Python rules check equipment, supplier eligibility, delivery and budget. LangGraph pauses for human review. PostgreSQL stores requests, audit history and workflow checkpoints so reviews can resume after a restart.
+- **Submission.** The backend checks the approved version and revalidates prices, stock and budgets before reserving simulated resources. The model cannot approve or submit a request.
 
-## What works
+See the [architecture notes](docs/ARCHITECTURE.md) and [request creation and retry guarantees](docs/CREATION_IDEMPOTENCY.md).
 
-- Equipment procurement across laptops, monitors, keyboards, mice and docks.
-- Mixed developer/designer/general onboarding bundles.
-- Natural-language request interpretation, policy questions, stock lookup, catalogue comparisons, status lookup and request revisions.
-- A structured form for precise creation and full-list revisions without an LLM.
-- Reuse available internal inventory before buying; role standards, approved suppliers, delivery duration and two budget checks.
-- Persistent requests, ownership checks, independent review, rejection, and version-bound approval.
-- A genuine LangGraph interrupt that persists across backend restarts. PostgreSQL stores checkpoints in the full configuration; SQLite does so in demo mode.
-- Submission revalidates stock, prices and budgets in a serialized transaction. Duplicate submissions return the existing result without decrementing again.
-- Elasticsearch BM25 + dense-vector retrieval with application-side reciprocal rank fusion, source citations, and local CPU embeddings.
-- Selectable Gemini/Groq structured-output adapters, bounded retries, timeouts, and failure responses. Model outputs cannot approve or submit purchases.
-- JSON response download, audit activity, latency/error counters, automated tests and a repeatable evaluation suite.
+## Local setup
 
-## Modes
+The verified configuration uses **PostgreSQL on Windows** and **Elasticsearch and FastAPI in Ubuntu WSL**. Docker is optional.
 
-| Setting | First-run demo | Full local configuration |
-|---|---|---|
-| Interpreter | Limited rule-based parser, visibly labelled | Gemini or Groq structured-output model |
-| Retrieval | Local lexical search | Your Elasticsearch 9.5.2 with local Sentence Transformers |
-| Database | SQLite through SQLAlchemy | PostgreSQL through SQLAlchemy |
-| LangGraph checkpoints | SQLite file | PostgreSQL |
-| Enterprise APIs | In-process simulated HTTP API | Same simulated API, optionally a separate HTTP process |
-| Interface | React (Streamlit fallback) | React (Streamlit fallback) |
+1. Start the Windows PostgreSQL service and Elasticsearch in WSL. Follow the [Windows setup guide](SETUP_WINDOWS.md) for prerequisites and the [WSL Elasticsearch guide](docs/ELASTICSEARCH_WSL.md) for HTTPS, credentials and the policy index.
+2. In WSL, use the project Python environment and run `python -m scripts.check_services` from the repository root. The live configuration also needs a configured Gemini model and API key.
+3. Follow the [React build and startup instructions](docs/REACT_FRONTEND.md#build-and-serve-the-compiled-app). Build the frontend before starting FastAPI, then open [ProcureFlow](http://127.0.0.1:8000). FastAPI serves the built assets without a separate Vite process.
 
-The demo parser is a testing aid, **not an LLM**. It supports the examples below and basic quantity/budget revisions. Arbitrary phrasing, constraints and complex revisions require model mode or the structured form. Gemini/Groq use the same Pydantic contract; choose a model available in your account with JSON-schema structured-output support. No paid model is silently selected.
-
-## Example demo
-
-1. Use Ashwin (requester). Enter `5 developer laptops within ₹3 lakh`.
-2. Fresh seed data provides 3 suitable internal laptops (including the available higher-spec laptop); the other 2 cost INR 96,000 total.
-3. Enter `Change quantity to 4` to create version 2. This invalidates previous approval.
-4. Switch to Procurement manager. Open Requests & approvals, review and approve version 2.
-5. Click Submit approved request. This creates a simulated procurement record and reserves budget and stock, **not a real supplier order**.
-6. Refresh or restart: the request persists. A repeated submission does not reserve twice.
-
-Other requests: `Onboard 3 developers and 2 designers within ₹5 lakh`, `10 monitors within ₹1.5 lakh`, `Compare monitors`, `Any spare keyboards in stock?`, `What is the supplier policy?`, `status PR-xxxxxxxx` (use an actual ID).
-
-## Structure
-
-```
-app/main.py          FastAPI routes, identity checks, request lifecycle
-app/workflow.py      LangGraph planning and durable human review
-app/interpreter.py   Offline parser and Gemini/Groq adapters
-app/retrieval.py     Elasticsearch hybrid search and embedding adapter
-app/procurement.py   Deterministic allocation and policy checks
-app/enterprise.py    Simulated enterprise HTTP API and atomic submission
-app/tools.py         HTTP tool adapter with timeouts/retries
-app/store.py         SQLAlchemy database, seed data and audit persistence
-app/models.py        Pydantic contracts
-app/auth.py          Server-assigned demo identities or secret-token access
-ui.py                Streamlit application
-migrations/          Alembic schema migration
-scripts/             Indexing, connection checks and evaluation
- data/               Synthetic policy corpus and evaluation fixtures
- tests/              API, provider and retrieval contract tests
-```
+For a first run without external services or API keys, the [offline setup](SETUP_WINDOWS.md#2-first-run-without-api-keys-recommended) uses SQLite, local lexical search and a limited rule-based parser with Streamlit.
 
 ## Verification
 
-Pushes and pull requests run the offline CI pipeline: backend tests, both evaluations, frontend tests, typecheck/build and isolated Playwright tests. See [docs/CI.md](docs/CI.md) for runtime requirements, isolation, artifacts and local reproduction.
+**Offline CI** runs on pushes and pull requests. The [GitHub Actions workflow](.github/workflows/tests.yml) runs backend tests, two offline evaluations, frontend tests, TypeScript checks, a React build and Playwright browser checks. It uses temporary SQLite data, local retrieval and mocked provider integrations. [CI documentation](docs/CI.md) covers isolation, artifacts and local reproduction.
 
-See [docs/VALIDATION.md](docs/VALIDATION.md) for measured results and untested integrations. Run `python -m pytest -q` after installing `requirements-dev.txt`. Run `python -m scripts.evaluate` for an isolated offline evaluation, or `python -m scripts.evaluate --live` after configuring a real model (consumes quota). The small fixture suite is a regression check, not a claim of general model accuracy.
+**Live evaluation** runs separately against Gemini, Elasticsearch and isolated PostgreSQL schemas. On 13 December 2026, the four cases previously blocked by Gemini HTTP 503 passed first. The full suite then ran once on `main` at `85f8bed`.
 
-## Engineering boundaries
+| Saved evidence | Scenarios passed | Logical model calls / cap |
+| --- | ---: | ---: |
+| [Targeted retry](docs/evaluation/2026-12-13-live-retry.json) | 4/4 | 4/4 |
+| [Full live suite](docs/evaluation/2026-12-13-live-full.json) | 30/30 | 34/40 |
 
-This is a runnable mini-project baseline, not a certified production deployment. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for workflow design and remaining deployment work. In particular, static bearer-token identities need an organizational identity provider for real users. There is no real purchasing/payment integration, cancellation/refund workflow, automated policy-to-code conversion, vendor quote negotiation or global purchasing optimizer.
+Neither run had service or quota blocks, semantic failures or skipped scenarios. Both disposable schemas were removed. Existing application records and checkpoints matched their pre-run fingerprints.
 
-Deployment files are provided, but a public deployment has not been performed. The default binds to localhost and exposes clearly labelled demo accounts. Do not expose demo mode publicly.
+The WSL runner flagged a dirty working tree. All 35 files covered by the evaluation source hash matched the tested commit after line-ending normalization. The [validation report](docs/VALIDATION.md) describes the comparison and earlier results. The full suite includes the four retry cases. These measured regression outcomes on synthetic fixtures do not establish general model accuracy or production readiness.
+
+## Limitations
+
+- Policies, catalogue, suppliers, stock, budgets and submissions are synthetic. No real orders or payments are sent.
+- Demo identities are for local use. Production hardening still requires organizational authentication, secure session and secret management, rate limits and operational monitoring.
+- Conservative retrieval can decline relevant questions phrased outside the vocabulary of the seven policy documents.
+- The PostgreSQL backup archive was readable. A [full restore rehearsal](docs/CREATION_IDEMPOTENCY.md) remains outstanding because the configured role could not create a disposable database.
