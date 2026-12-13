@@ -1,0 +1,55 @@
+{
+    "date":  "2026-12-10",
+    "migration":  "0001 -\u003e 0002",
+    "status":  "applied",
+    "database_location":  "Windows PostgreSQL",
+    "database_url_changed":  false,
+    "backup":  {
+                   "path":  "C:\\Projects\\procureflow\\test-results\\migration-0002\\quiescent-backup.dump",
+                   "bytes":  20221,
+                   "sha256":  "7d532df5ece7c1b94877c3517a11a8c3b3e5847e276f3a9f5df0b7e085996ff0",
+                   "archive_list_and_full_decode_passed":  true
+               },
+    "restore_drill":  {
+                          "kind":  "Isolated backup restore verification",
+                          "passed":  false,
+                          "temporary_database_removed":  false,
+                          "error_type":  "ProgrammingError",
+                          "cause_type":  "InsufficientPrivilege"
+                      },
+    "preservation":  {
+                         "revision":  "0002",
+                         "preserved_tables":  {
+                                                  "audit":  12,
+                                                  "budgets":  2,
+                                                  "checkpoint_blobs":  4,
+                                                  "checkpoint_migrations":  10,
+                                                  "checkpoint_writes":  28,
+                                                  "checkpoints":  12,
+                                                  "products":  13,
+                                                  "requests":  5,
+                                                  "runs":  11
+                                              },
+                         "all_original_table_hashes_match":  true,
+                         "creation_operations_rows":  0
+                     },
+    "health":  {
+                   "method":  "GET only",
+                   "checks":  {
+                                  "/health":  200,
+                                  "/api/me":  200,
+                                  "/api/catalogue":  200,
+                                  "/api/policies":  200,
+                                  "/api/budget":  200,
+                                  "/api/requests":  200,
+                                  "/api/activity":  200,
+                                  "/api/metrics":  200
+                              },
+                   "react_build_verified":  true,
+                   "legacy_unkeyed_creation_contract_compatible":  true,
+                   "passed":  true
+               },
+    "compatibility_tests_passed":  14,
+    "backend_pid":  3790,
+    "live_model_calls":  0
+}

@@ -1,5 +1,5 @@
-from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict
+from typing import Annotated, Literal
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 
 Category = Literal['laptop', 'monitor', 'keyboard', 'mouse', 'dock']
 Role = Literal['general', 'developer', 'designer']
@@ -21,8 +21,15 @@ class Intent(BaseModel):
 
 class ChatInput(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    clarification_context: list[Annotated[str, Field(min_length=1,max_length=4000)]] = Field(default_factory=list,max_length=6)
     request_id: str | None = None
     expected_version: int | None = None
+
+    @model_validator(mode='after')
+    def bounded_context(self):
+        if len(self.message)+sum(map(len,self.clarification_context))>4000:
+            raise ValueError('Message and clarification context must fit within 4000 characters.')
+        return self
 
 class VersionInput(BaseModel):
     version: int = Field(ge=1)

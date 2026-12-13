@@ -4,7 +4,8 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Depends, HTTPException, Request
+from fastapi import FastAPI, Depends, HTTPException, Request, Header
+from typing import Annotated
 from fastapi.responses import RedirectResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -12,10 +13,14 @@ from pydantic import ValidationError
 from .auth import authenticate, authorize, demo_mode, users, validate_config
 from .models import ChatInput, Decision, StructuredRequest, VersionInput, Intent
 from .interpreter import interpret
+from .requirements import validate_requirements
 from .procurement import quote, normalize
 from .retrieval import retrieve
 from .store import ROOT, POLICIES, db, init_db, get_request, save_request, audit, decode
 from .tools import call_tool
+from . import idempotency
+
+CreationKey = Annotated[str | None, Header(alias='Idempotency-Key',min_length=1,max_length=128)]
 
 @asynccontextmanager
 async def lifespan(app):
@@ -109,7 +114,7 @@ def load_owned(rid,user,version=None):
     if version is None or version!=req['version']: raise HTTPException(409,'Reload the latest request version before revising.')
     return req
 
-async def build_request(intent,user,message,current=None):
+async def build_request(intent,user,message,current=None,creation=None,decorate=None):
     if user['role']!='requester': raise HTTPException(403,'Use a requester account to create or revise proposals.')
     if current and current['status']=='submitted': raise HTTPException(409,'Submitted requests are immutable. Start a new request.')
     try: items=normalize([i.model_dump() for i in intent.items])
@@ -132,19 +137,28 @@ async def build_request(intent,user,message,current=None):
              data=dict(intent=intent_data,quote=proposal,trace=trace,history=history[-60:]))
     with db() as con:
         con.execute('BEGIN IMMEDIATE')
+        previous=idempotency.replay(con,creation)
+        if previous is not None: return previous
         if current:
             latest=get_request(con,current['id'])
             if latest['version']!=current['version'] or latest['status']!=current['status']:
                 raise HTTPException(409,'Request changed while planning. Reload and retry.')
         save_request(con,req)
         audit(con,user['id'],req['id'],'proposal created' if not current else 'proposal revised; prior approval invalidated')
+        result=dict(kind='proposal',message=summary,request=req)
+        if decorate: result=decorate(result)
+        idempotency.complete(con,creation,result)
     if proposal['ready']:
         await app.state.approval_graph.ainvoke({'request_id':req['id'],'version':req['version']}, {'configurable':{'thread_id':req['id']+':'+str(req['version'])}})
-    return dict(kind='proposal',message=summary,request=req)
+    return result
 
 @app.post('/api/requests')
-async def structured(body: StructuredRequest,user=Depends(authenticate)):
-    return await build_request(Intent(action='purchase',**body.model_dump()),user,'Created from structured request form.')
+async def structured(body: StructuredRequest,user=Depends(authenticate),idempotency_key: CreationKey=None):
+    if user['role']!='requester': raise HTTPException(403,'Use a requester account to create proposals.')
+    token=idempotency.reserve(user,'structured-create',idempotency_key,body.model_dump())
+    previous=idempotency.cached(token)
+    if previous is not None: return previous
+    return await build_request(Intent(action='purchase',**body.model_dump()),user,'Created from structured request form.',creation=token)
 
 @app.put('/api/requests/{rid}')
 async def revise_structured(rid: str,body: StructuredRequest,version: int,user=Depends(authenticate)):
@@ -152,16 +166,24 @@ async def revise_structured(rid: str,body: StructuredRequest,version: int,user=D
     return await build_request(Intent(action='purchase',**body.model_dump()),user,'Revised from structured request form.',current)
 
 @app.post('/api/chat')
-async def chat(body: ChatInput,user=Depends(authenticate)):
+async def chat(body: ChatInput,user=Depends(authenticate),idempotency_key: CreationKey=None):
     started=time.perf_counter()
     success=False
     action='interpret'
+    token=idempotency.reserve(user,'chat-create',idempotency_key,body.model_dump()) if not body.request_id else None
+    previous=idempotency.cached(token)
+    if previous is not None: return previous
     try:
         current=load_owned(body.request_id,user,body.expected_version) if body.request_id else None
-        try: intent,mode=await interpret(body.message,current['data']['intent'] if current else None)
+        try:
+            intent,mode=await interpret(body.message,current['data']['intent'] if current else None,body.clarification_context)
+            # Validate again at the persistence boundary, independent of provider output.
+            intent=validate_requirements(intent,body.message,current['data']['intent'] if current else None,body.clarification_context)
         except (ValueError,ValidationError) as exc: raise HTTPException(422,'Invalid quantity or budget. Quantities must be 1–100 and budgets non-negative.') from exc
         except RuntimeError as exc: raise HTTPException(503,str(exc)) from exc
         action=intent.action
+        def decorate(result):
+            return dict(**result,mode=mode,elapsed_ms=round((time.perf_counter()-started)*1000))
         if action=='clarify': result=dict(kind='clarification',message=intent.question)
         elif action=='policy':
             citations=await retrieve(intent.question or body.message)
@@ -178,9 +200,12 @@ async def chat(body: ChatInput,user=Depends(authenticate)):
             else:
                 req=request_detail(rid,user)
                 result=dict(kind='status',message=f"{rid}: {req['status'].replace('_',' ')} (version {req['version']}).",request=req)
-        else: result=await build_request(intent,user,body.message,current)
+        else:
+            result=await build_request(intent,user,body.message,current,creation=token,decorate=decorate)
+            success=True
+            return result
         success=True
-        return dict(**result,mode=mode,elapsed_ms=round((time.perf_counter()-started)*1000))
+        return idempotency.finish(token,decorate(result))
     finally:
         with db() as con:
             con.execute('INSERT INTO runs(owner,action,duration_ms,success) VALUES (?,?,?,?)',(user['id'],action,round((time.perf_counter()-started)*1000),int(success)))

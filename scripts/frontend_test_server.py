@@ -4,6 +4,11 @@ import tempfile
 from pathlib import Path
 
 def main():
+    # Fail closed before importing app configuration or starting test services.
+    root = Path(__file__).resolve().parents[1]
+    if not (root / 'frontend/dist/index.html').is_file():
+        raise RuntimeError('Build React first: cd frontend && npm run build')
+    os.environ['PYTHON_DOTENV_DISABLED'] = '1'
     with tempfile.TemporaryDirectory(prefix='procureflow-browser-') as directory:
         os.environ.update(DATABASE_URL='sqlite:///' + str(Path(directory) / 'test.sqlite3'),
                           CHECKPOINT_PATH=str(Path(directory) / 'checkpoints.sqlite3'),

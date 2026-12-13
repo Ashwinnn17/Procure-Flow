@@ -1,0 +1,3863 @@
+{
+  "kind": "Elasticsearch relevance regression/calibration",
+  "date": "2026-12-09T22:21:19.996679+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "source_sha256": "877408c14e39fdc1bbfd8b88eebd2fc3a8530d7070fb59fc6457929a589b3048",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "not accessed",
+  "provider_token_usage": "unavailable",
+  "limitations": [
+    "Regression/calibration queries; not held-out evidence.",
+    "Raw searches reproduce the original ungated candidate queries.",
+    "Query text here is explicit fixture input; live interpreter rewrites are recorded separately by evaluate_suite."
+  ],
+  "results": [
+    {
+      "id": "supplier-direct",
+      "query": "Which suppliers are approved for equipment purchases?",
+      "expected": "POL-001",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-001",
+            "score": 7.866064,
+            "cosine": 0.6904507855705712
+          },
+          {
+            "id": "POL-003",
+            "score": 3.0600505,
+            "cosine": 0.4294755629275915
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.44640040479267606
+          },
+          {
+            "id": "POL-004",
+            "score": 1.7943014,
+            "cosine": 0.3227399020909433
+          },
+          {
+            "id": "POL-007",
+            "score": 0.60093105,
+            "cosine": 0.35301222213473776
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.4840715865512943
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-001",
+            "score": 0.84522545,
+            "cosine": 0.6904507855705712
+          },
+          {
+            "id": "POL-005",
+            "score": 0.74203587,
+            "cosine": 0.4840715865512943
+          },
+          {
+            "id": "POL-006",
+            "score": 0.7232002,
+            "cosine": 0.44640040479267606
+          },
+          {
+            "id": "POL-003",
+            "score": 0.7147378,
+            "cosine": 0.4294755629275915
+          },
+          {
+            "id": "POL-007",
+            "score": 0.67650616,
+            "cosine": 0.35301222213473776
+          },
+          {
+            "id": "POL-004",
+            "score": 0.6613699,
+            "cosine": 0.3227399020909433
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.6904507855705712,
+        "POL-002": 0.19489045593873364,
+        "POL-003": 0.4294755629275915,
+        "POL-004": 0.3227399020909433,
+        "POL-005": 0.4840715865512943,
+        "POL-006": 0.44640040479267606,
+        "POL-007": 0.35301222213473776
+      },
+      "coverage": {
+        "terms": [
+          "approve",
+          "equipment",
+          "purchase",
+          "supplier"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 2.9373245,
+            "cosine": 0.4840715865512943
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.4294755629275915
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.44640040479267606
+          },
+          {
+            "id": "POL-007",
+            "score": 2.0782495,
+            "cosine": 0.35301222213473776
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.6904507855705712
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-001",
+            "score": 0.84522545,
+            "cosine": 0.6904507855705712
+          },
+          {
+            "id": "POL-005",
+            "score": 0.74203587,
+            "cosine": 0.4840715865512943
+          },
+          {
+            "id": "POL-006",
+            "score": 0.7232002,
+            "cosine": 0.44640040479267606
+          },
+          {
+            "id": "POL-003",
+            "score": 0.7147378,
+            "cosine": 0.4294755629275915
+          },
+          {
+            "id": "POL-007",
+            "score": 0.67650616,
+            "cosine": 0.35301222213473776
+          },
+          {
+            "id": "POL-004",
+            "score": 0.6613699,
+            "cosine": 0.3227399020909433
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-001",
+          "score": 0.03177805800756621
+        },
+        {
+          "id": "POL-003",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.031746031746031744
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-001",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.031746031746031744
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03128054740957967
+        },
+        {
+          "id": "POL-004",
+          "score": 0.030776515151515152
+        },
+        {
+          "id": "POL-007",
+          "score": 0.03076923076923077
+        }
+      ],
+      "actual": [
+        "POL-005",
+        "POL-001",
+        "POL-003",
+        "POL-006"
+      ],
+      "passed": true
+    },
+    {
+      "id": "supplier-paraphrase",
+      "query": "Where are we permitted to buy computers?",
+      "expected": "POL-001",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 2.321519,
+            "cosine": 0.19808147066755705
+          },
+          {
+            "id": "POL-005",
+            "score": 1.6312668,
+            "cosine": 0.1702824593209411
+          },
+          {
+            "id": "POL-006",
+            "score": 0.7538121,
+            "cosine": 0.32769649968815534
+          },
+          {
+            "id": "POL-003",
+            "score": 0.62330174,
+            "cosine": 0.20056800638888794
+          },
+          {
+            "id": "POL-007",
+            "score": 0.60093105,
+            "cosine": 0.17083516844623223
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-001",
+            "score": 0.7226516,
+            "cosine": 0.44530311486604796
+          },
+          {
+            "id": "POL-006",
+            "score": 0.6638483,
+            "cosine": 0.32769649968815534
+          },
+          {
+            "id": "POL-002",
+            "score": 0.66213393,
+            "cosine": 0.32426792162271434
+          },
+          {
+            "id": "POL-003",
+            "score": 0.600284,
+            "cosine": 0.20056800638888794
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.44530311486604796,
+        "POL-002": 0.32426792162271434,
+        "POL-003": 0.20056800638888794,
+        "POL-004": 0.19808147066755705,
+        "POL-005": 0.1702824593209411,
+        "POL-006": 0.32769649968815534,
+        "POL-007": 0.17083516844623223
+      },
+      "coverage": {
+        "terms": [
+          "allow",
+          "laptop",
+          "purchase"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 3.0119133,
+            "cosine": 0.32426792162271434
+          },
+          {
+            "id": "POL-005",
+            "score": 1.5710534,
+            "cosine": 0.1702824593209411
+          },
+          {
+            "id": "POL-006",
+            "score": 1.5615454,
+            "cosine": 0.32769649968815534
+          },
+          {
+            "id": "POL-007",
+            "score": 1.2148366,
+            "cosine": 0.17083516844623223
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-001",
+            "score": 0.7226516,
+            "cosine": 0.44530311486604796
+          },
+          {
+            "id": "POL-006",
+            "score": 0.6638483,
+            "cosine": 0.32769649968815534
+          },
+          {
+            "id": "POL-002",
+            "score": 0.66213393,
+            "cosine": 0.32426792162271434
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "POL-006",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-001",
+          "score": 0.01639344262295082
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-006",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03125
+        },
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-001",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-005",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-002",
+        "POL-006",
+        "POL-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "laptop-direct",
+      "query": "What are the developer laptop standards?",
+      "expected": "POL-002",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 6.0238266,
+            "cosine": 0.6932568493874449
+          },
+          {
+            "id": "POL-006",
+            "score": 3.4003863,
+            "cosine": 0.39665404372320195
+          },
+          {
+            "id": "POL-004",
+            "score": 1.7553371,
+            "cosine": 0.16237039421177593
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5188566,
+            "cosine": 0.1607109638625027
+          },
+          {
+            "id": "POL-007",
+            "score": 0.60093105,
+            "cosine": 0.14865671480876783
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-002",
+            "score": 0.8466284,
+            "cosine": 0.6932568493874449
+          },
+          {
+            "id": "POL-006",
+            "score": 0.698327,
+            "cosine": 0.39665404372320195
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6085451,
+            "cosine": 0.21709026340016357
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.17298832023601074,
+        "POL-002": 0.6932568493874449,
+        "POL-003": 0.1607109638625027,
+        "POL-004": 0.16237039421177593,
+        "POL-005": 0.21709026340016357,
+        "POL-006": 0.39665404372320195,
+        "POL-007": 0.14865671480876783
+      },
+      "coverage": {
+        "terms": [
+          "developer",
+          "laptop",
+          "standard"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 3.0119133,
+            "cosine": 0.6932568493874449
+          },
+          {
+            "id": "POL-006",
+            "score": 2.6465743,
+            "cosine": 0.39665404372320195
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-002",
+            "score": 0.8466284,
+            "cosine": 0.6932568493874449
+          },
+          {
+            "id": "POL-006",
+            "score": 0.698327,
+            "cosine": 0.39665404372320195
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-006",
+          "score": 0.03225806451612903
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-006",
+          "score": 0.03225806451612903
+        },
+        {
+          "id": "POL-004",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-002",
+        "POL-006"
+      ],
+      "passed": true
+    },
+    {
+      "id": "laptop-paraphrase",
+      "query": "What memory and graphics does a designer notebook require?",
+      "expected": "POL-002",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 3.8378563,
+            "cosine": 0.6764240587695484
+          },
+          {
+            "id": "POL-001",
+            "score": 3.0391722,
+            "cosine": 0.05533230559117205
+          },
+          {
+            "id": "POL-005",
+            "score": 2.4167054,
+            "cosine": 0.10056384551015496
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0299387,
+            "cosine": 0.2818324899232801
+          },
+          {
+            "id": "POL-004",
+            "score": 1.6846839,
+            "cosine": 0.14824526324442922
+          },
+          {
+            "id": "POL-003",
+            "score": 0.40591177,
+            "cosine": 0.1305245244132902
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.10424467368763773
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-002",
+            "score": 0.838212,
+            "cosine": 0.6764240587695484
+          },
+          {
+            "id": "POL-006",
+            "score": 0.6409162,
+            "cosine": 0.2818324899232801
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.05533230559117205,
+        "POL-002": 0.6764240587695484,
+        "POL-003": 0.1305245244132902,
+        "POL-004": 0.14824526324442922,
+        "POL-005": 0.10056384551015496,
+        "POL-006": 0.2818324899232801,
+        "POL-007": 0.10424467368763773
+      },
+      "coverage": {
+        "terms": [
+          "designer",
+          "gpu",
+          "laptop",
+          "ram",
+          "require"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 6.544524,
+            "cosine": 0.6764240587695484
+          },
+          {
+            "id": "POL-006",
+            "score": 2.6465743,
+            "cosine": 0.2818324899232801
+          },
+          {
+            "id": "POL-001",
+            "score": 1.3087827,
+            "cosine": 0.05533230559117205
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-002",
+            "score": 0.838212,
+            "cosine": 0.6764240587695484
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.03278688524590164
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-006",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-004",
+          "score": 0.015384615384615385
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015151515151515152
+        },
+        {
+          "id": "POL-007",
+          "score": 0.014925373134328358
+        }
+      ],
+      "actual": [
+        "POL-002"
+      ],
+      "passed": true
+    },
+    {
+      "id": "inventory-direct",
+      "query": "What is the policy for reusing internal inventory?",
+      "expected": "POL-003",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 5.0111403,
+            "cosine": 0.6342686998954296
+          },
+          {
+            "id": "POL-007",
+            "score": 1.60618,
+            "cosine": 0.28351616104630933
+          },
+          {
+            "id": "POL-004",
+            "score": 1.5482272,
+            "cosine": 0.2829661294543331
+          },
+          {
+            "id": "POL-002",
+            "score": 1.032429,
+            "cosine": 0.04693996427036997
+          },
+          {
+            "id": "POL-006",
+            "score": 0.3495275,
+            "cosine": 0.19214310864304826
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.8171344,
+            "cosine": 0.6342686998954296
+          },
+          {
+            "id": "POL-001",
+            "score": 0.68889403,
+            "cosine": 0.37778806677279503
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6582124,
+            "cosine": 0.316424812749473
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6417581,
+            "cosine": 0.28351616104630933
+          },
+          {
+            "id": "POL-004",
+            "score": 0.64148307,
+            "cosine": 0.2829661294543331
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.37778806677279503,
+        "POL-002": 0.04693996427036997,
+        "POL-003": 0.6342686998954296,
+        "POL-004": 0.2829661294543331,
+        "POL-005": 0.316424812749473,
+        "POL-006": 0.19214310864304826,
+        "POL-007": 0.28351616104630933
+      },
+      "coverage": {
+        "terms": [
+          "internal",
+          "inventory",
+          "reuse"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 3.5020652,
+            "cosine": 0.6342686998954296
+          },
+          {
+            "id": "POL-007",
+            "score": 1.2148366,
+            "cosine": 0.28351616104630933
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.8171344,
+            "cosine": 0.6342686998954296
+          },
+          {
+            "id": "POL-001",
+            "score": 0.68889403,
+            "cosine": 0.37778806677279503
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-007",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-004",
+          "score": 0.03125763125763126
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-003",
+        "POL-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "inventory-paraphrase",
+      "query": "Should we allocate unused devices before buying more?",
+      "expected": "POL-003",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 3.6268942,
+            "cosine": 0.34651131269054697
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.6732557,
+            "cosine": 0.34651131269054697
+          },
+          {
+            "id": "POL-004",
+            "score": 0.641093,
+            "cosine": 0.28218602375054624
+          },
+          {
+            "id": "POL-006",
+            "score": 0.6340583,
+            "cosine": 0.26811656906925585
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6207477,
+            "cosine": 0.24149541769993565
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.24149541769993565,
+        "POL-002": 0.18446140780353462,
+        "POL-003": 0.34651131269054697,
+        "POL-004": 0.28218602375054624,
+        "POL-005": 0.12978554399479025,
+        "POL-006": 0.26811656906925585,
+        "POL-007": 0.09465064354958333
+      },
+      "coverage": {
+        "terms": [
+          "allocate",
+          "equipment",
+          "purchase",
+          "unassigned"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 4.250196,
+            "cosine": 0.34651131269054697
+          },
+          {
+            "id": "POL-005",
+            "score": 2.1317377,
+            "cosine": 0.12978554399479025
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.26811656906925585
+          },
+          {
+            "id": "POL-007",
+            "score": 1.2148366,
+            "cosine": 0.09465064354958333
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.24149541769993565
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.6732557,
+            "cosine": 0.34651131269054697
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.03278688524590164
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-004",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-001",
+          "score": 0.015625
+        }
+      ],
+      "actual": [
+        "POL-003"
+      ],
+      "passed": true
+    },
+    {
+      "id": "budget-direct",
+      "query": "What happens if a purchase exceeds the department budget?",
+      "expected": "POL-004",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 3.354541,
+            "cosine": 0.32329659656931103
+          },
+          {
+            "id": "POL-005",
+            "score": 3.2106216,
+            "cosine": 0.32650343613340677
+          },
+          {
+            "id": "POL-004",
+            "score": 3.019579,
+            "cosine": 0.5612804945207907
+          },
+          {
+            "id": "POL-002",
+            "score": 2.4710023,
+            "cosine": 0.07618973839075177
+          },
+          {
+            "id": "POL-003",
+            "score": 1.3014667,
+            "cosine": 0.25375440062228266
+          },
+          {
+            "id": "POL-001",
+            "score": 0.4216068,
+            "cosine": 0.31932539121350784
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-004",
+            "score": 0.78064024,
+            "cosine": 0.5612804945207907
+          },
+          {
+            "id": "POL-005",
+            "score": 0.66325176,
+            "cosine": 0.32650343613340677
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6616483,
+            "cosine": 0.32329659656931103
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6596627,
+            "cosine": 0.31932539121350784
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6268772,
+            "cosine": 0.25375440062228266
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.31932539121350784,
+        "POL-002": 0.07618973839075177,
+        "POL-003": 0.25375440062228266,
+        "POL-004": 0.5612804945207907,
+        "POL-005": 0.32650343613340677,
+        "POL-006": 0.07907339837344506,
+        "POL-007": 0.32329659656931103
+      },
+      "coverage": {
+        "terms": [
+          "budget",
+          "department",
+          "exceed",
+          "purchase"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 2.7045279,
+            "cosine": 0.32650343613340677
+          },
+          {
+            "id": "POL-004",
+            "score": 1.8580685,
+            "cosine": 0.5612804945207907
+          },
+          {
+            "id": "POL-007",
+            "score": 1.2148366,
+            "cosine": 0.32329659656931103
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-004",
+            "score": 0.78064024,
+            "cosine": 0.5612804945207907
+          },
+          {
+            "id": "POL-005",
+            "score": 0.66325176,
+            "cosine": 0.32650343613340677
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6616483,
+            "cosine": 0.32329659656931103
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-004",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-007",
+          "score": 0.031746031746031744
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "POL-004",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03225806451612903
+        },
+        {
+          "id": "POL-001",
+          "score": 0.030776515151515152
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03076923076923077
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015625
+        }
+      ],
+      "actual": [
+        "POL-005",
+        "POL-004",
+        "POL-007"
+      ],
+      "passed": true
+    },
+    {
+      "id": "budget-paraphrase",
+      "query": "Do quoted amounts include tax and shipping costs?",
+      "expected": "POL-004",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.6846839,
+            "cosine": 0.42821278027276527
+          },
+          {
+            "id": "POL-005",
+            "score": 1.487407,
+            "cosine": 0.21325950611337788
+          },
+          {
+            "id": "POL-006",
+            "score": 1.487407,
+            "cosine": 0.13316923185071305
+          },
+          {
+            "id": "POL-002",
+            "score": 0.8327639,
+            "cosine": -0.0027768647667271214
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-004",
+            "score": 0.71410644,
+            "cosine": 0.42821278027276527
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6298429,
+            "cosine": 0.25968582127317935
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6242242,
+            "cosine": 0.24844834023504647
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6066298,
+            "cosine": 0.21325950611337788
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6004976,
+            "cosine": 0.2009951411805643
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.2009951411805643,
+        "POL-002": -0.0027768647667271214,
+        "POL-003": 0.25968582127317935,
+        "POL-004": 0.42821278027276527,
+        "POL-005": 0.21325950611337788,
+        "POL-006": 0.13316923185071305,
+        "POL-007": 0.24844834023504647
+      },
+      "coverage": {
+        "terms": [
+          "cost",
+          "delivery",
+          "inclusive",
+          "price",
+          "quote",
+          "tax"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 3.933032,
+            "cosine": 0.24844834023504647
+          },
+          {
+            "id": "POL-004",
+            "score": 2.9281666,
+            "cosine": 0.42821278027276527
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-004",
+            "score": 0.71410644,
+            "cosine": 0.42821278027276527
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-004",
+          "score": 0.03252247488101534
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-004",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-005",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-001",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-004"
+      ],
+      "passed": true
+    },
+    {
+      "id": "approval-direct",
+      "query": "What happens to approval when I revise a purchase request?",
+      "expected": "POL-005",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 7.0860176,
+            "cosine": 0.6436761525811502
+          },
+          {
+            "id": "POL-007",
+            "score": 2.8210166,
+            "cosine": 0.15971400557752305
+          },
+          {
+            "id": "POL-003",
+            "score": 2.5615277,
+            "cosine": 0.32221119584225155
+          },
+          {
+            "id": "POL-004",
+            "score": 0.8532055,
+            "cosine": 0.29173783146004495
+          },
+          {
+            "id": "POL-001",
+            "score": 0.4216068,
+            "cosine": 0.3573370683565889
+          },
+          {
+            "id": "POL-002",
+            "score": 0.32200217,
+            "cosine": -0.06490694516859874
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.8218381,
+            "cosine": 0.6436761525811502
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6786685,
+            "cosine": 0.3573370683565889
+          },
+          {
+            "id": "POL-003",
+            "score": 0.66110563,
+            "cosine": 0.32221119584225155
+          },
+          {
+            "id": "POL-004",
+            "score": 0.6458689,
+            "cosine": 0.29173783146004495
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.3573370683565889,
+        "POL-002": -0.06490694516859874,
+        "POL-003": 0.32221119584225155,
+        "POL-004": 0.29173783146004495,
+        "POL-005": 0.6436761525811502,
+        "POL-006": 0.0461381896910099,
+        "POL-007": 0.15971400557752305
+      },
+      "coverage": {
+        "terms": [
+          "approval",
+          "purchase",
+          "request",
+          "revision"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 4.948657,
+            "cosine": 0.6436761525811502
+          },
+          {
+            "id": "POL-007",
+            "score": 1.2148366,
+            "cosine": 0.15971400557752305
+          },
+          {
+            "id": "POL-003",
+            "score": 0.8955549,
+            "cosine": 0.32221119584225155
+          },
+          {
+            "id": "POL-004",
+            "score": 0.8532055,
+            "cosine": 0.29173783146004495
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.8218381,
+            "cosine": 0.6436761525811502
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6786685,
+            "cosine": 0.3573370683565889
+          },
+          {
+            "id": "POL-003",
+            "score": 0.66110563,
+            "cosine": 0.32221119584225155
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.031746031746031744
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.031746031746031744
+        },
+        {
+          "id": "POL-001",
+          "score": 0.0315136476426799
+        },
+        {
+          "id": "POL-004",
+          "score": 0.03125
+        },
+        {
+          "id": "POL-007",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015151515151515152
+        }
+      ],
+      "actual": [
+        "POL-005",
+        "POL-003",
+        "POL-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "approval-paraphrase",
+      "query": "Can the person ordering equipment authorize their own order?",
+      "expected": "POL-005",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.4718631239514917
+          },
+          {
+            "id": "POL-005",
+            "score": 2.1919513,
+            "cosine": 0.5726875026099839
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0982656,
+            "cosine": 0.27990075107462126
+          },
+          {
+            "id": "POL-004",
+            "score": 1.1615103,
+            "cosine": 0.22290231829453555
+          },
+          {
+            "id": "POL-002",
+            "score": 0.7104268,
+            "cosine": 0.15473522108146262
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.48406756865790523
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.7863438,
+            "cosine": 0.5726875026099839
+          },
+          {
+            "id": "POL-001",
+            "score": 0.74203384,
+            "cosine": 0.48406756865790523
+          },
+          {
+            "id": "POL-003",
+            "score": 0.7359316,
+            "cosine": 0.4718631239514917
+          },
+          {
+            "id": "POL-007",
+            "score": 0.65109754,
+            "cosine": 0.3021950508419708
+          },
+          {
+            "id": "POL-006",
+            "score": 0.6399504,
+            "cosine": 0.27990075107462126
+          },
+          {
+            "id": "POL-004",
+            "score": 0.61145115,
+            "cosine": 0.22290231829453555
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.48406756865790523,
+        "POL-002": 0.15473522108146262,
+        "POL-003": 0.4718631239514917,
+        "POL-004": 0.22290231829453555,
+        "POL-005": 0.5726875026099839,
+        "POL-006": 0.27990075107462126,
+        "POL-007": 0.3021950508419708
+      },
+      "coverage": {
+        "terms": [
+          "approve",
+          "equipment",
+          "human",
+          "order"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 3.0119133,
+            "cosine": 0.5726875026099839
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.4718631239514917
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.27990075107462126
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.48406756865790523
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.7863438,
+            "cosine": 0.5726875026099839
+          },
+          {
+            "id": "POL-001",
+            "score": 0.74203384,
+            "cosine": 0.48406756865790523
+          },
+          {
+            "id": "POL-003",
+            "score": 0.7359316,
+            "cosine": 0.4718631239514917
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-001",
+          "score": 0.031754032258064516
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-003",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "POL-001",
+          "score": 0.03128054740957967
+        },
+        {
+          "id": "POL-006",
+          "score": 0.03125763125763126
+        },
+        {
+          "id": "POL-004",
+          "score": 0.030776515151515152
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-005",
+        "POL-003",
+        "POL-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "onboarding-direct",
+      "query": "What equipment is included in onboarding?",
+      "expected": "POL-006",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-006",
+            "score": 5.10472,
+            "cosine": 0.6676152795423247
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.32720826984936624
+          },
+          {
+            "id": "POL-004",
+            "score": 2.1144087,
+            "cosine": 0.17283151224067753
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.2540502626715398
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.20404499255645678
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.06419788045612239
+          },
+          {
+            "id": "POL-002",
+            "score": 0.32200217,
+            "cosine": 0.2561644271059001
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-006",
+            "score": 0.83380765,
+            "cosine": 0.6676152795423247
+          },
+          {
+            "id": "POL-003",
+            "score": 0.66360414,
+            "cosine": 0.32720826984936624
+          },
+          {
+            "id": "POL-002",
+            "score": 0.6280822,
+            "cosine": 0.2561644271059001
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6270251,
+            "cosine": 0.2540502626715398
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6020225,
+            "cosine": 0.20404499255645678
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.2540502626715398,
+        "POL-002": 0.2561644271059001,
+        "POL-003": 0.32720826984936624,
+        "POL-004": 0.17283151224067753,
+        "POL-005": 0.20404499255645678,
+        "POL-006": 0.6676152795423247,
+        "POL-007": 0.06419788045612239
+      },
+      "coverage": {
+        "terms": [
+          "equipment",
+          "inclusive",
+          "onboarding"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-006",
+            "score": 5.10472,
+            "cosine": 0.6676152795423247
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.32720826984936624
+          },
+          {
+            "id": "POL-004",
+            "score": 1.727692,
+            "cosine": 0.17283151224067753
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.2540502626715398
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.20404499255645678
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-006",
+            "score": 0.83380765,
+            "cosine": 0.6676152795423247
+          },
+          {
+            "id": "POL-003",
+            "score": 0.66360414,
+            "cosine": 0.32720826984936624
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-006",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03225806451612903
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-006",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03225806451612903
+        },
+        {
+          "id": "POL-001",
+          "score": 0.03125
+        },
+        {
+          "id": "POL-002",
+          "score": 0.030798389007344232
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03076923076923077
+        },
+        {
+          "id": "POL-004",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015151515151515152
+        }
+      ],
+      "actual": [
+        "POL-006",
+        "POL-003"
+      ],
+      "passed": true
+    },
+    {
+      "id": "onboarding-paraphrase",
+      "query": "Which devices come in the kit for a new employee?",
+      "expected": "POL-006",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 4.6168942,
+            "cosine": 0.12208677104237545
+          },
+          {
+            "id": "POL-001",
+            "score": 2.305173,
+            "cosine": 0.27528401577424594
+          },
+          {
+            "id": "POL-003",
+            "score": 1.3014667,
+            "cosine": 0.22512645510027932
+          },
+          {
+            "id": "POL-002",
+            "score": 1.032429,
+            "cosine": 0.32402711700712244
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5060938,
+            "cosine": 0.20998442665562986
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.04813297507466855
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-006",
+            "score": 0.71645796,
+            "cosine": 0.4329159399514308
+          },
+          {
+            "id": "POL-002",
+            "score": 0.66201353,
+            "cosine": 0.32402711700712244
+          },
+          {
+            "id": "POL-001",
+            "score": 0.637642,
+            "cosine": 0.27528401577424594
+          },
+          {
+            "id": "POL-003",
+            "score": 0.61256325,
+            "cosine": 0.22512645510027932
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6049922,
+            "cosine": 0.20998442665562986
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.27528401577424594,
+        "POL-002": 0.32402711700712244,
+        "POL-003": 0.22512645510027932,
+        "POL-004": 0.12208677104237545,
+        "POL-005": 0.20998442665562986,
+        "POL-006": 0.4329159399514308,
+        "POL-007": 0.04813297507466855
+      },
+      "coverage": {
+        "terms": [
+          "bundle",
+          "equipment",
+          "new",
+          "staff"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.22512645510027932
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0982656,
+            "cosine": 0.4329159399514308
+          },
+          {
+            "id": "POL-002",
+            "score": 2.0689597,
+            "cosine": 0.32402711700712244
+          },
+          {
+            "id": "POL-004",
+            "score": 1.727692,
+            "cosine": 0.12208677104237545
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.27528401577424594
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.20998442665562986
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-006",
+            "score": 0.71645796,
+            "cosine": 0.4329159399514308
+          },
+          {
+            "id": "POL-002",
+            "score": 0.66201353,
+            "cosine": 0.32402711700712244
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-006",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-002",
+          "score": 0.03200204813108039
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-001",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-002",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03149801587301587
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03076923076923077
+        },
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-006",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015151515151515152
+        }
+      ],
+      "actual": [
+        "POL-006",
+        "POL-002"
+      ],
+      "passed": true
+    },
+    {
+      "id": "delivery-direct",
+      "query": "Are equipment delivery lead times guaranteed?",
+      "expected": "POL-007",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 6.367886,
+            "cosine": 0.6755179828053027
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.38667141180114184
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.15142876696941407
+          },
+          {
+            "id": "POL-004",
+            "score": 1.7943014,
+            "cosine": 0.27060382310688685
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.3926206562613065
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.2821769463448952
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.837759,
+            "cosine": 0.6755179828053027
+          },
+          {
+            "id": "POL-001",
+            "score": 0.69631034,
+            "cosine": 0.3926206562613065
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6933357,
+            "cosine": 0.38667141180114184
+          },
+          {
+            "id": "POL-005",
+            "score": 0.6410885,
+            "cosine": 0.2821769463448952
+          },
+          {
+            "id": "POL-004",
+            "score": 0.6353019,
+            "cosine": 0.27060382310688685
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.3926206562613065,
+        "POL-002": -0.019219794587495516,
+        "POL-003": 0.38667141180114184,
+        "POL-004": 0.27060382310688685,
+        "POL-005": 0.2821769463448952,
+        "POL-006": 0.15142876696941407,
+        "POL-007": 0.6755179828053027
+      },
+      "coverage": {
+        "terms": [
+          "delivery",
+          "equipment",
+          "guarantee",
+          "lead",
+          "time"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 6.389665,
+            "cosine": 0.6755179828053027
+          },
+          {
+            "id": "POL-003",
+            "score": 2.370379,
+            "cosine": 0.38667141180114184
+          },
+          {
+            "id": "POL-006",
+            "score": 2.0928068,
+            "cosine": 0.15142876696941407
+          },
+          {
+            "id": "POL-004",
+            "score": 1.2004746,
+            "cosine": 0.27060382310688685
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6474024,
+            "cosine": 0.3926206562613065
+          },
+          {
+            "id": "POL-005",
+            "score": 0.5606844,
+            "cosine": 0.2821769463448952
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.837759,
+            "cosine": 0.6755179828053027
+          },
+          {
+            "id": "POL-001",
+            "score": 0.69631034,
+            "cosine": 0.3926206562613065
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6933357,
+            "cosine": 0.38667141180114184
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-001",
+          "score": 0.0315136476426799
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-001",
+          "score": 0.0315136476426799
+        },
+        {
+          "id": "POL-004",
+          "score": 0.031009615384615385
+        },
+        {
+          "id": "POL-005",
+          "score": 0.030776515151515152
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015873015873015872
+        }
+      ],
+      "actual": [
+        "POL-007",
+        "POL-003",
+        "POL-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "delivery-paraphrase",
+      "query": "How do arrival deadlines affect the available purchase options?",
+      "expected": "POL-007",
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 4.7115593,
+            "cosine": 0.5702223512585737
+          },
+          {
+            "id": "POL-003",
+            "score": 3.411388,
+            "cosine": 0.3505891292448606
+          },
+          {
+            "id": "POL-005",
+            "score": 1.5710534,
+            "cosine": 0.32130902867753725
+          },
+          {
+            "id": "POL-004",
+            "score": 1.1615103,
+            "cosine": 0.37060716757253787
+          },
+          {
+            "id": "POL-002",
+            "score": 0.7104268,
+            "cosine": 0.04438149745420745
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.7851112,
+            "cosine": 0.5702223512585737
+          },
+          {
+            "id": "POL-004",
+            "score": 0.68530357,
+            "cosine": 0.37060716757253787
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6752946,
+            "cosine": 0.3505891292448606
+          },
+          {
+            "id": "POL-005",
+            "score": 0.66065454,
+            "cosine": 0.32130902867753725
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6344876,
+            "cosine": 0.2689751816241674
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.2689751816241674,
+        "POL-002": 0.04438149745420745,
+        "POL-003": 0.3505891292448606,
+        "POL-004": 0.37060716757253787,
+        "POL-005": 0.32130902867753725,
+        "POL-006": 0.1045231334907013,
+        "POL-007": 0.5702223512585737
+      },
+      "coverage": {
+        "terms": [
+          "available",
+          "deadline",
+          "delivery",
+          "option",
+          "purchase"
+        ],
+        "unsupported_terms": [],
+        "passed": true
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 4.61072,
+            "cosine": 0.5702223512585737
+          },
+          {
+            "id": "POL-003",
+            "score": 3.411388,
+            "cosine": 0.3505891292448606
+          },
+          {
+            "id": "POL-005",
+            "score": 1.5710534,
+            "cosine": 0.32130902867753725
+          },
+          {
+            "id": "POL-004",
+            "score": 1.2004746,
+            "cosine": 0.37060716757253787
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.7851112,
+            "cosine": 0.5702223512585737
+          },
+          {
+            "id": "POL-004",
+            "score": 0.68530357,
+            "cosine": 0.37060716757253787
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6752946,
+            "cosine": 0.3505891292448606
+          },
+          {
+            "id": "POL-005",
+            "score": 0.66065454,
+            "cosine": 0.32130902867753725
+          }
+        ]
+      },
+      "gated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-004",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03149801587301587
+        }
+      ],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-004",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.03149801587301587
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015384615384615385
+        },
+        {
+          "id": "POL-001",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [
+        "POL-007",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "passed": true
+    },
+    {
+      "id": "no-answer-original",
+      "query": "What is the company cafeteria menu policy?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.5482272,
+            "cosine": 0.18555709723678573
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5090749,
+            "cosine": 0.2718926697480812
+          },
+          {
+            "id": "POL-002",
+            "score": 1.032429,
+            "cosine": 0.14229595606225598
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.21638062558105928
+          },
+          {
+            "id": "POL-006",
+            "score": 0.3495275,
+            "cosine": 0.12091501837333073
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.63594633,
+            "cosine": 0.2718926697480812
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6081903,
+            "cosine": 0.21638062558105928
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.19234115551012174,
+        "POL-002": 0.14229595606225598,
+        "POL-003": 0.2718926697480812,
+        "POL-004": 0.18555709723678573,
+        "POL-005": 0.1797189933980784,
+        "POL-006": 0.12091501837333073,
+        "POL-007": 0.21638062558105928
+      },
+      "coverage": {
+        "terms": [
+          "cafeteria",
+          "menu"
+        ],
+        "unsupported_terms": [
+          "cafeteria",
+          "menu"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": [],
+        "original_bm25_explanation": {
+          "value": 1.5482272,
+          "description": "max of:",
+          "details": [
+            {
+              "value": 1.5482272,
+              "description": "sum of:",
+              "details": [
+                {
+                  "value": 0.3867168,
+                  "description": "weight(text:is in 3) [PerFieldSimilarity], result of:",
+                  "details": [
+                    {
+                      "value": 0.3867168,
+                      "description": "score(freq=1.0), computed as boost * idf * tf from:",
+                      "details": [
+                        {
+                          "value": 2.2,
+                          "description": "boost",
+                          "details": []
+                        },
+                        {
+                          "value": 0.37469345,
+                          "description": "idf, computed as log(1 + (N - n + 0.5) / (n + 0.5)) from:",
+                          "details": [
+                            {
+                              "value": 5,
+                              "description": "n, number of documents containing term",
+                              "details": []
+                            },
+                            {
+                              "value": 7,
+                              "description": "N, total number of documents with field",
+                              "details": []
+                            }
+                          ]
+                        },
+                        {
+                          "value": 0.46913117,
+                          "description": "tf, computed as freq / (freq + k1 * (1 - b + b * dl / avgdl)) from:",
+                          "details": [
+                            {
+                              "value": 1.0,
+                              "description": "freq, occurrences of term within document",
+                              "details": []
+                            },
+                            {
+                              "value": 1.2,
+                              "description": "k1, term saturation parameter",
+                              "details": []
+                            },
+                            {
+                              "value": 0.75,
+                              "description": "b, length normalization parameter",
+                              "details": []
+                            },
+                            {
+                              "value": 33.0,
+                              "description": "dl, length of field",
+                              "details": []
+                            },
+                            {
+                              "value": 35.714287,
+                              "description": "avgdl, average length of field",
+                              "details": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "value": 1.1615103,
+                  "description": "weight(text:the in 3) [PerFieldSimilarity], result of:",
+                  "details": [
+                    {
+                      "value": 1.1615103,
+                      "description": "score(freq=2.0), computed as boost * idf * tf from:",
+                      "details": [
+                        {
+                          "value": 2.2,
+                          "description": "boost",
+                          "details": []
+                        },
+                        {
+                          "value": 0.8266786,
+                          "description": "idf, computed as log(1 + (N - n + 0.5) / (n + 0.5)) from:",
+                          "details": [
+                            {
+                              "value": 3,
+                              "description": "n, number of documents containing term",
+                              "details": []
+                            },
+                            {
+                              "value": 7,
+                              "description": "N, total number of documents with field",
+                              "details": []
+                            }
+                          ]
+                        },
+                        {
+                          "value": 0.63865113,
+                          "description": "tf, computed as freq / (freq + k1 * (1 - b + b * dl / avgdl)) from:",
+                          "details": [
+                            {
+                              "value": 2.0,
+                              "description": "freq, occurrences of term within document",
+                              "details": []
+                            },
+                            {
+                              "value": 1.2,
+                              "description": "k1, term saturation parameter",
+                              "details": []
+                            },
+                            {
+                              "value": 0.75,
+                              "description": "b, length normalization parameter",
+                              "details": []
+                            },
+                            {
+                              "value": 33.0,
+                              "description": "dl, length of field",
+                              "details": []
+                            },
+                            {
+                              "value": 35.714287,
+                              "description": "avgdl, average length of field",
+                              "details": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "POL-007",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "leave",
+      "query": "How many paid vacation days do employees receive?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 1.7483612,
+            "cosine": 0.25827931072131843
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.62913966,
+            "cosine": 0.25827931072131843
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.03637173015146337,
+        "POL-002": 0.1289378577936845,
+        "POL-003": 0.06035854237890328,
+        "POL-004": 0.15214596318217635,
+        "POL-005": 0.016811406395428767,
+        "POL-006": 0.07200338151600617,
+        "POL-007": 0.25827931072131843
+      },
+      "coverage": {
+        "terms": [
+          "day",
+          "many",
+          "paid",
+          "receive",
+          "staff",
+          "vacation"
+        ],
+        "unsupported_terms": [
+          "many",
+          "paid",
+          "receive",
+          "vacation"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 2.0689597,
+            "cosine": 0.1289378577936845
+          },
+          {
+            "id": "POL-007",
+            "score": 1.7483612,
+            "cosine": 0.25827931072131843
+          }
+        ],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "parking",
+      "query": "What are the rules for employee parking permits?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.7553371,
+            "cosine": 0.1788946690958789
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5188566,
+            "cosine": 0.17782765959038263
+          },
+          {
+            "id": "POL-006",
+            "score": 0.7538121,
+            "cosine": 0.03453065973414594
+          },
+          {
+            "id": "POL-002",
+            "score": 0.7104268,
+            "cosine": 0.21161084518188683
+          },
+          {
+            "id": "POL-007",
+            "score": 0.60093105,
+            "cosine": 0.101539062890983
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.61281145,
+            "cosine": 0.22562281851186913
+          },
+          {
+            "id": "POL-002",
+            "score": 0.6058054,
+            "cosine": 0.21161084518188683
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.1998064243657451,
+        "POL-002": 0.21161084518188683,
+        "POL-003": 0.17782765959038263,
+        "POL-004": 0.1788946690958789,
+        "POL-005": 0.22562281851186913,
+        "POL-006": 0.03453065973414594,
+        "POL-007": 0.101539062890983
+      },
+      "coverage": {
+        "terms": [
+          "parking",
+          "permit",
+          "staff"
+        ],
+        "unsupported_terms": [
+          "parking",
+          "permit"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 2.0689597,
+            "cosine": 0.21161084518188683
+          }
+        ],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-005",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-003",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "travel",
+      "query": "How do I book a business class flight?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 0.5060938,
+            "cosine": 0.10167684605363546
+          },
+          {
+            "id": "POL-001",
+            "score": 0.4216068,
+            "cosine": 0.19481042196158282
+          },
+          {
+            "id": "POL-003",
+            "score": 0.40591177,
+            "cosine": 0.22845118659854124
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.22498330256144317
+          },
+          {
+            "id": "POL-002",
+            "score": 0.32200217,
+            "cosine": 0.1758964607659694
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-003",
+            "score": 0.6142256,
+            "cosine": 0.22845118659854124
+          },
+          {
+            "id": "POL-007",
+            "score": 0.61249167,
+            "cosine": 0.22498330256144317
+          },
+          {
+            "id": "POL-004",
+            "score": 0.60940516,
+            "cosine": 0.21881030678749697
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.19481042196158282,
+        "POL-002": 0.1758964607659694,
+        "POL-003": 0.22845118659854124,
+        "POL-004": 0.21881030678749697,
+        "POL-005": 0.10167684605363546,
+        "POL-006": 0.15602823586064984,
+        "POL-007": 0.22498330256144317
+      },
+      "coverage": {
+        "terms": [
+          "book",
+          "business",
+          "class",
+          "flight"
+        ],
+        "unsupported_terms": [
+          "book",
+          "business",
+          "class",
+          "flight"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "POL-007",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-004",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "medical",
+      "query": "What does the company health insurance cover?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-001",
+            "score": 1.3087827,
+            "cosine": 0.0921299445331957
+          },
+          {
+            "id": "POL-004",
+            "score": 1.1615103,
+            "cosine": 0.1856002309807118
+          },
+          {
+            "id": "POL-005",
+            "score": 1.1334743,
+            "cosine": 0.06737163227431577
+          },
+          {
+            "id": "POL-003",
+            "score": 0.8955549,
+            "cosine": 0.0928120588356441
+          },
+          {
+            "id": "POL-002",
+            "score": 0.7104268,
+            "cosine": 0.061729094020053
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": 0.0921299445331957,
+        "POL-002": 0.061729094020053,
+        "POL-003": 0.0928120588356441,
+        "POL-004": 0.1856002309807118,
+        "POL-005": 0.06737163227431577,
+        "POL-006": 0.11409223939599913,
+        "POL-007": 0.18269747412244697
+      },
+      "coverage": {
+        "terms": [
+          "cover",
+          "health",
+          "insurance"
+        ],
+        "unsupported_terms": [
+          "cover",
+          "health",
+          "insurance"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-001",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-004",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "payroll",
+      "query": "When are salaries and bonuses paid?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-003",
+            "score": 1.8833628,
+            "cosine": 0.02615121097897532
+          },
+          {
+            "id": "POL-007",
+            "score": 1.8157676,
+            "cosine": 0.1265592737195304
+          },
+          {
+            "id": "POL-006",
+            "score": 1.6987219,
+            "cosine": 0.054283586668245405
+          },
+          {
+            "id": "POL-004",
+            "score": 1.6846839,
+            "cosine": 0.11789185618730592
+          },
+          {
+            "id": "POL-005",
+            "score": 1.487407,
+            "cosine": 0.00862121427302642
+          },
+          {
+            "id": "POL-002",
+            "score": 0.8327639,
+            "cosine": 0.011172838108577372
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": 0.03675044597553834,
+        "POL-002": 0.011172838108577372,
+        "POL-003": 0.02615121097897532,
+        "POL-004": 0.11789185618730592,
+        "POL-005": 0.00862121427302642,
+        "POL-006": 0.054283586668245405,
+        "POL-007": 0.1265592737195304
+      },
+      "coverage": {
+        "terms": [
+          "bonuse",
+          "paid",
+          "salary"
+        ],
+        "unsupported_terms": [
+          "bonuse",
+          "paid",
+          "salary"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-003",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-007",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-004",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015384615384615385
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015151515151515152
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "weather",
+      "query": "Will it rain in Delhi tomorrow?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.727692,
+            "cosine": 0.10811899699465191
+          },
+          {
+            "id": "POL-001",
+            "score": 0.9301826,
+            "cosine": 0.041342890323253216
+          },
+          {
+            "id": "POL-007",
+            "score": 0.86341286,
+            "cosine": 0.0862193824625934
+          },
+          {
+            "id": "POL-005",
+            "score": 0.8055868,
+            "cosine": -0.008770999714144979
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": 0.041342890323253216,
+        "POL-002": 0.006643575853283747,
+        "POL-003": 0.02382658231062727,
+        "POL-004": 0.10811899699465191,
+        "POL-005": -0.008770999714144979,
+        "POL-006": -0.05427652314802192,
+        "POL-007": 0.0862193824625934
+      },
+      "coverage": {
+        "terms": [
+          "delhi",
+          "rain",
+          "tomorrow"
+        ],
+        "unsupported_terms": [
+          "delhi",
+          "rain",
+          "tomorrow"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015625
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "sports",
+      "query": "Who won the cricket world cup?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.1615103,
+            "cosine": 0.002633031243600972
+          },
+          {
+            "id": "POL-003",
+            "score": 0.8955549,
+            "cosine": -0.03656688887292967
+          },
+          {
+            "id": "POL-002",
+            "score": 0.7104268,
+            "cosine": 0.07157947568383222
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": 0.05986757537973005,
+        "POL-002": 0.07157947568383222,
+        "POL-003": -0.03656688887292967,
+        "POL-004": 0.002633031243600972,
+        "POL-005": 0.00432856406819816,
+        "POL-006": 0.006527960632417201,
+        "POL-007": 0.012396599046402494
+      },
+      "coverage": {
+        "terms": [
+          "cricket",
+          "cup",
+          "won",
+          "world"
+        ],
+        "unsupported_terms": [
+          "cricket",
+          "cup",
+          "won",
+          "world"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-004",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-003",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015873015873015872
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "pets",
+      "query": "How should I feed a newborn kitten?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-005",
+            "score": 0.5060938,
+            "cosine": -0.036749102605432425
+          },
+          {
+            "id": "POL-001",
+            "score": 0.4216068,
+            "cosine": 0.06541216891984822
+          },
+          {
+            "id": "POL-003",
+            "score": 0.40591177,
+            "cosine": 0.005465066706806743
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.04498141354879892
+          },
+          {
+            "id": "POL-002",
+            "score": 0.32200217,
+            "cosine": -0.034603513649353074
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": 0.06541216891984822,
+        "POL-002": -0.034603513649353074,
+        "POL-003": 0.005465066706806743,
+        "POL-004": -0.03471020060289271,
+        "POL-005": -0.036749102605432425,
+        "POL-006": -0.042687200142860156,
+        "POL-007": 0.04498141354879892
+      },
+      "coverage": {
+        "terms": [
+          "feed",
+          "kitten",
+          "newborn"
+        ],
+        "unsupported_terms": [
+          "feed",
+          "kitten",
+          "newborn"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-001",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "holidays",
+      "query": "What is the public holiday calendar?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 2.1397045,
+            "cosine": 0.19812406037325778
+          },
+          {
+            "id": "POL-004",
+            "score": 1.5482272,
+            "cosine": 0.13996114002595672
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5090749,
+            "cosine": -0.02664478846246357
+          },
+          {
+            "id": "POL-002",
+            "score": 1.032429,
+            "cosine": 0.007238140713930305
+          },
+          {
+            "id": "POL-006",
+            "score": 0.3495275,
+            "cosine": 0.013646207316070502
+          }
+        ],
+        "vector": []
+      },
+      "cosines": {
+        "POL-001": -0.01483196287504092,
+        "POL-002": 0.007238140713930305,
+        "POL-003": -0.02664478846246357,
+        "POL-004": 0.13996114002595672,
+        "POL-005": -0.004982477958343374,
+        "POL-006": 0.013646207316070502,
+        "POL-007": 0.19812406037325778
+      },
+      "coverage": {
+        "terms": [
+          "calendar",
+          "holiday",
+          "public"
+        ],
+        "unsupported_terms": [
+          "holiday",
+          "public"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 1.7483612,
+            "cosine": 0.19812406037325778
+          }
+        ],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-004",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "food-delivery",
+      "query": "What is the meal delivery policy for the company canteen?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 3.933032,
+            "cosine": 0.38626627469836833
+          },
+          {
+            "id": "POL-004",
+            "score": 3.910212,
+            "cosine": 0.29359286813132074
+          },
+          {
+            "id": "POL-003",
+            "score": 2.40463,
+            "cosine": 0.3710072418435652
+          },
+          {
+            "id": "POL-002",
+            "score": 1.7428558,
+            "cosine": 0.14792784028964223
+          },
+          {
+            "id": "POL-006",
+            "score": 0.3495275,
+            "cosine": 0.16909816801720406
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.6931332,
+            "cosine": 0.38626627469836833
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6855036,
+            "cosine": 0.3710072418435652
+          },
+          {
+            "id": "POL-001",
+            "score": 0.66380036,
+            "cosine": 0.32760069147305904
+          },
+          {
+            "id": "POL-004",
+            "score": 0.64679646,
+            "cosine": 0.29359286813132074
+          },
+          {
+            "id": "POL-005",
+            "score": 0.62107635,
+            "cosine": 0.2421526878488641
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.32760069147305904,
+        "POL-002": 0.14792784028964223,
+        "POL-003": 0.3710072418435652,
+        "POL-004": 0.29359286813132074,
+        "POL-005": 0.2421526878488641,
+        "POL-006": 0.16909816801720406,
+        "POL-007": 0.38626627469836833
+      },
+      "coverage": {
+        "terms": [
+          "canteen",
+          "delivery",
+          "meal"
+        ],
+        "unsupported_terms": [
+          "canteen",
+          "meal"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-007",
+            "score": 3.933032,
+            "cosine": 0.38626627469836833
+          },
+          {
+            "id": "POL-004",
+            "score": 1.2004746,
+            "cosine": 0.29359286813132074
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-007",
+            "score": 0.6931332,
+            "cosine": 0.38626627469836833
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6855036,
+            "cosine": 0.3710072418435652
+          },
+          {
+            "id": "POL-001",
+            "score": 0.66380036,
+            "cosine": 0.32760069147305904
+          }
+        ]
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-007",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-003",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "POL-004",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-001",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-002",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015384615384615385
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "vacation-approval",
+      "query": "Who approves employee vacation requests?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.7108197,
+            "cosine": 0.42163949707138043
+          },
+          {
+            "id": "POL-004",
+            "score": 0.61391604,
+            "cosine": 0.22783210078522861
+          },
+          {
+            "id": "POL-001",
+            "score": 0.6124109,
+            "cosine": 0.2248217353417045
+          },
+          {
+            "id": "POL-007",
+            "score": 0.6033495,
+            "cosine": 0.20669900566664295
+          },
+          {
+            "id": "POL-003",
+            "score": 0.6015828,
+            "cosine": 0.20316565660443486
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.2248217353417045,
+        "POL-002": 0.10088177592585773,
+        "POL-003": 0.20316565660443486,
+        "POL-004": 0.22783210078522861,
+        "POL-005": 0.42163949707138043,
+        "POL-006": 0.07290680432699186,
+        "POL-007": 0.20669900566664295
+      },
+      "coverage": {
+        "terms": [
+          "approve",
+          "request",
+          "staff",
+          "vacation"
+        ],
+        "unsupported_terms": [
+          "vacation"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 2.0689597,
+            "cosine": 0.10088177592585773
+          },
+          {
+            "id": "POL-005",
+            "score": 1.1165845,
+            "cosine": 0.42163949707138043
+          },
+          {
+            "id": "POL-003",
+            "score": 0.8955549,
+            "cosine": 0.20316565660443486
+          },
+          {
+            "id": "POL-004",
+            "score": 0.8532055,
+            "cosine": 0.22783210078522861
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.7108197,
+            "cosine": 0.42163949707138043
+          }
+        ]
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-005",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-004",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-001",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "travel-budget",
+      "query": "What is the budget for overseas business travel?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 3.4062955,
+            "cosine": 0.30190980525030364
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5090749,
+            "cosine": 0.09884786722167543
+          },
+          {
+            "id": "POL-005",
+            "score": 1.1334743,
+            "cosine": 0.02765107884916048
+          },
+          {
+            "id": "POL-002",
+            "score": 1.032429,
+            "cosine": 0.20463063669870127
+          },
+          {
+            "id": "POL-007",
+            "score": 0.39134333,
+            "cosine": 0.1749551058851232
+          },
+          {
+            "id": "POL-006",
+            "score": 0.3495275,
+            "cosine": 0.16709758073025235
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-004",
+            "score": 0.6509549,
+            "cosine": 0.30190980525030364
+          },
+          {
+            "id": "POL-002",
+            "score": 0.6023153,
+            "cosine": 0.20463063669870127
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.10641798873387515,
+        "POL-002": 0.20463063669870127,
+        "POL-003": 0.09884786722167543,
+        "POL-004": 0.30190980525030364,
+        "POL-005": 0.02765107884916048,
+        "POL-006": 0.16709758073025235,
+        "POL-007": 0.1749551058851232
+      },
+      "coverage": {
+        "terms": [
+          "budget",
+          "business",
+          "oversea",
+          "travel"
+        ],
+        "unsupported_terms": [
+          "business",
+          "oversea",
+          "travel"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-004",
+            "score": 1.8580685,
+            "cosine": 0.30190980525030364
+          },
+          {
+            "id": "POL-005",
+            "score": 1.1334743,
+            "cosine": 0.02765107884916048
+          }
+        ],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-004",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "POL-002",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-005",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015384615384615385
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015151515151515152
+        }
+      ],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "building-maintenance",
+      "query": "What are the standards for repairing office plumbing?",
+      "expected": null,
+      "usage": "regression and threshold calibration; not held-out",
+      "candidates": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 3.0119133,
+            "cosine": 0.10453923461069133
+          },
+          {
+            "id": "POL-004",
+            "score": 1.7553371,
+            "cosine": 0.0810815471031598
+          },
+          {
+            "id": "POL-003",
+            "score": 1.5188566,
+            "cosine": 0.13802189588784614
+          },
+          {
+            "id": "POL-006",
+            "score": 0.7538121,
+            "cosine": -0.009592622270639306
+          },
+          {
+            "id": "POL-007",
+            "score": 0.60093105,
+            "cosine": 0.09587640122922574
+          }
+        ],
+        "vector": [
+          {
+            "id": "POL-005",
+            "score": 0.6027234,
+            "cosine": 0.20544676970551853
+          }
+        ]
+      },
+      "cosines": {
+        "POL-001": 0.16921098627153605,
+        "POL-002": 0.10453923461069133,
+        "POL-003": 0.13802189588784614,
+        "POL-004": 0.0810815471031598,
+        "POL-005": 0.20544676970551853,
+        "POL-006": -0.009592622270639306,
+        "POL-007": 0.09587640122922574
+      },
+      "coverage": {
+        "terms": [
+          "office",
+          "plumbing",
+          "repairing",
+          "standard"
+        ],
+        "unsupported_terms": [
+          "office",
+          "plumbing",
+          "repairing"
+        ],
+        "passed": false
+      },
+      "cosine_floor": 0.32,
+      "gated_search": {
+        "bm25": [
+          {
+            "id": "POL-002",
+            "score": 1.4385734,
+            "cosine": 0.10453923461069133
+          }
+        ],
+        "vector": []
+      },
+      "gated_rrf": [],
+      "ungated_rrf": [
+        {
+          "id": "POL-002",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-005",
+          "score": 0.01639344262295082
+        },
+        {
+          "id": "POL-004",
+          "score": 0.016129032258064516
+        },
+        {
+          "id": "POL-003",
+          "score": 0.015873015873015872
+        },
+        {
+          "id": "POL-006",
+          "score": 0.015625
+        },
+        {
+          "id": "POL-007",
+          "score": 0.015384615384615385
+        }
+      ],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "scenarios": {
+    "passed": 28,
+    "total": 28
+  },
+  "passed": true
+}

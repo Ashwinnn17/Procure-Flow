@@ -1,0 +1,230 @@
+[
+  {
+    "id": "supplier-direct",
+    "query": "Which suppliers are approved for equipment purchases?",
+    "expected": "POL-001",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "supplier-paraphrase",
+    "query": "Where are we permitted to buy computers?",
+    "expected": "POL-001",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "laptop-direct",
+    "query": "What are the developer laptop standards?",
+    "expected": "POL-002",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "laptop-paraphrase",
+    "query": "What memory and graphics does a designer notebook require?",
+    "expected": "POL-002",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "inventory-direct",
+    "query": "What is the policy for reusing internal inventory?",
+    "expected": "POL-003",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "inventory-paraphrase",
+    "query": "Should we allocate unused devices before buying more?",
+    "expected": "POL-003",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "budget-direct",
+    "query": "What happens if a purchase exceeds the department budget?",
+    "expected": "POL-004",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "budget-paraphrase",
+    "query": "Do quoted amounts include tax and shipping costs?",
+    "expected": "POL-004",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "approval-direct",
+    "query": "What happens to approval when I revise a purchase request?",
+    "expected": "POL-005",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "approval-paraphrase",
+    "query": "Can the person ordering equipment authorize their own order?",
+    "expected": "POL-005",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "onboarding-direct",
+    "query": "What equipment is included in onboarding?",
+    "expected": "POL-006",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "onboarding-paraphrase",
+    "query": "Which devices come in the kit for a new employee?",
+    "expected": "POL-006",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "delivery-direct",
+    "query": "Are equipment delivery lead times guaranteed?",
+    "expected": "POL-007",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "delivery-paraphrase",
+    "query": "How do arrival deadlines affect the available purchase options?",
+    "expected": "POL-007",
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "no-answer-original",
+    "query": "What is the company cafeteria menu policy?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "leave",
+    "query": "How many paid vacation days do employees receive?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "parking",
+    "query": "What are the rules for employee parking permits?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "travel",
+    "query": "How do I book a business class flight?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "medical",
+    "query": "What does the company health insurance cover?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "payroll",
+    "query": "When are salaries and bonuses paid?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "weather",
+    "query": "Will it rain in Delhi tomorrow?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "sports",
+    "query": "Who won the cricket world cup?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "pets",
+    "query": "How should I feed a newborn kitten?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "holidays",
+    "query": "What is the public holiday calendar?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "food-delivery",
+    "query": "What is the meal delivery policy for the company canteen?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "vacation-approval",
+    "query": "Who approves employee vacation requests?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "travel-budget",
+    "query": "What is the budget for overseas business travel?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "building-maintenance",
+    "query": "What are the standards for repairing office plumbing?",
+    "expected": null,
+    "usage": "regression and threshold calibration; not held-out"
+  },
+  {
+    "id": "keyboard-policy",
+    "query": "What equipment policy applies to keyboards?",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "mouse-policy",
+    "query": "Are mice supported equipment?",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "monitor-policy",
+    "query": "What is the monitor equipment policy?",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "dock-policy",
+    "query": "Are docking stations supported?",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "keyboard-scope",
+    "query": "keyboard equipment scope",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "mouse-scope",
+    "query": "mouse equipment scope",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "monitor-scope",
+    "query": "monitor equipment scope",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "dock-scope",
+    "query": "dock equipment scope",
+    "expected": "POL-006",
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "mouse-unrelated",
+    "query": "What is the policy for mice in the cafeteria?",
+    "expected": null,
+    "usage": "equipment retrieval regression; not held-out"
+  },
+  {
+    "id": "monitor-unrelated",
+    "query": "What is the policy for monitoring employee health?",
+    "expected": null,
+    "usage": "equipment retrieval regression; not held-out"
+  }
+]

@@ -1,0 +1,39 @@
+{
+    "source":  "docs/evaluation/2026-12-10-equipment-live-retry.json",
+    "source_sha256":  "8c1fd1190b63af11268c1854679587d1b3d0330574f2a35e7d1ffc15bc940dd4",
+    "note":  "Addendum only: original verification report preserved. No additional live calls.",
+    "results":  [
+                    {
+                        "id":  "live-mixed-equipment",
+                        "status":  "infrastructure-blocked",
+                        "cause":  "Gemini HTTP 503",
+                        "passed":  false,
+                        "semantic_failure":  false,
+                        "semantic_assessment":  "unavailable"
+                    },
+                    {
+                        "id":  "live-zero",
+                        "status":  "infrastructure-blocked",
+                        "cause":  "Gemini HTTP 503",
+                        "passed":  false,
+                        "semantic_failure":  false,
+                        "semantic_assessment":  "unavailable"
+                    },
+                    {
+                        "id":  "live-policy-supplier",
+                        "status":  "infrastructure-blocked",
+                        "cause":  "Gemini HTTP 503",
+                        "passed":  false,
+                        "semantic_failure":  false,
+                        "semantic_assessment":  "unavailable"
+                    },
+                    {
+                        "id":  "live-no-answer",
+                        "status":  "infrastructure-blocked",
+                        "cause":  "Gemini HTTP 503",
+                        "passed":  false,
+                        "semantic_failure":  false,
+                        "semantic_assessment":  "unavailable"
+                    }
+                ]
+}

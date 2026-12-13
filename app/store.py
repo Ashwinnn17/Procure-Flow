@@ -16,6 +16,7 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 metadata = MetaData()
+Table('creation_operations', metadata, Column('owner',String,primary_key=True),Column('operation',String,primary_key=True),Column('idem_key',String,primary_key=True),Column('payload_hash',String,nullable=False),Column('response',Text),Column('created',String,nullable=False))
 Table('products', metadata, Column('id',String,primary_key=True),Column('data',Text,nullable=False),Column('stock',Integer,nullable=False),Column('internal',Integer,nullable=False),CheckConstraint('stock >= 0 AND internal >= 0'))
 Table('budgets',metadata,Column('department',String,primary_key=True),Column('remaining',Integer,nullable=False),CheckConstraint('remaining >= 0'))
 Table('requests',metadata,Column('id',String,primary_key=True),Column('owner',String,nullable=False),Column('department',String,nullable=False),Column('version',Integer,nullable=False),Column('status',String,nullable=False),Column('data',Text,nullable=False),Column('updated',String,nullable=False))

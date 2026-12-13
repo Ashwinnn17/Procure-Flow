@@ -75,8 +75,31 @@ No index was created, deleted, or overwritten as part of the connection configur
 
 ## Verification on 3 December 2026
 
+This section is historical. The 6 December verification below supersedes its missing-index finding.
+
 After the password was added locally to `.env`, authenticated HTTPS checks confirmed Elasticsearch 9.5.2 and green cluster health. The visible index list is empty. `procureflow-policies-v1/_count` and a read-only `_search` returned HTTP 404: the required policy index must be populated before hybrid retrieval can work. Seven source policies are available in `data/policies.json`. No index was created or overwritten. `scripts.check_services` passed database/migration, Elasticsearch-version, and LLM-configuration checks, but correctly exited with failure for the missing index.
 
 FastAPI started successfully with the configured environment on temporary localhost port 18002. GET checks of `/health`, `/api/policies`, and `/api/requests/PR-2A76BE48` all returned 200; the preserved request remained submitted at version 1. The temporary server was stopped after verification. The 26-test backend suite passed before the credential-only update. No live LLM calls or retrieval fallback were used. Successful indexing and BM25/kNN retrieval remain unverified until the missing index is populated.
 
 Official compatibility references: [Elasticsearch Python clients](https://www.elastic.co/docs/reference/elasticsearch/clients/python) lists 9.x clients as compatible with 9.x servers; this project uses HTTPX REST instead. The existing mapping/search approach is documented in [dense vectors](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector) and [kNN search](https://www.elastic.co/docs/solutions/search/vector/knn). No SDK dependency change is needed; actual authenticated REST verification remains required.
+
+## Verification on 6 December 2026
+
+The configured index already exists. Authenticated, certificate-verified HTTPS to Elasticsearch 9.5.2 passed. All seven IDs and their title/text/tags match `data/policies.json`. The configured `sentence-transformers/all-MiniLM-L6-v2` encoder performed real CPU inference, returning a finite normalized 384-dimensional vector; the mapping's model metadata, dimensions, indexed dense-vector type and cosine similarity matched. BM25 and kNN both retrieved the supplier policy. Fused search found the expected policy within its first four passages for 7/7 annotated queries. No index was created, overwritten or deleted.
+
+The live browser check exposed a separate planning-query problem: combining every governance term with the equipment request displaced developer laptop standards from the top four. `app/workflow.py` now retrieves the two equipment-specific passages separately, then fills the remaining slots from actual governance retrieval, deduplicating by ID. It does not insert static policy citations into search results or change enforced procurement rules. The diagnostic now also checks this planning path.
+
+```bash
+cd /mnt/c/Projects/procureflow
+/home/ashwin/venvs/procureflow/bin/python -m scripts.check_retrieval --output test-results/retrieval.json
+```
+
+This read-only command fails with a nonzero exit status on configuration, connectivity, indexing/content, embedding/mapping, BM25, vector or fused/planning retrieval failure. It requires authenticated HTTPS and `RETRIEVAL_MODE=elasticsearch`; it cannot silently use local retrieval. Failures include a stage, sanitized exception type/HTTP status and next step. A missing index can be populated with `scripts.index_policies` as above. For an incompatible existing index, keep it intact and scope a new `ELASTICSEARCH_INDEX` to the validation process.
+
+Sanitized measured evidence: [final retrieval](evaluation/2026-12-06-retrieval.json), [initial retrieval](evaluation/2026-12-06-retrieval-initial.json), and [workflow/evaluation commands](VALIDATION.md). The old `scripts.check_services` remains a lightweight connection/configuration check; it is not a substitute for encoder inference or retrieval verification.
+
+## Relevance and abstention verification on 9 December 2026
+
+Connection/search success does not establish that a passage answers the question. A raw-score diagnostic found that generic BM25 terms and cosine matches as low as 0.216 could survive the original fusion. Retrieval now checks supported policy-topic coverage and a calibrated 0.32 cosine floor before ranking; BM25-only hits cannot bypass the semantic floor, and RRF is not treated as confidence. No index or encoder change was required.
+
+`python -m scripts.inspect_relevance --output test-results/relevance.json` performs read-only real Elasticsearch checks on 28 explicitly labeled regression/calibration queries, recording candidates, scores, cosines, fusion and coverage. All 14 relevant and 14 unrelated queries passed after the fix. The separately authorized four-case live regression passed, including zero citations and the existing no-match response for the previously failing question. See [VALIDATION.md](VALIDATION.md) for threshold justification, false-abstention limitations, actual-query evidence and exact reproduction commands.

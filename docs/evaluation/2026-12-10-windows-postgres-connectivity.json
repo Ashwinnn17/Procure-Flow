@@ -1,0 +1,15 @@
+{
+  "kind": "Read-only configured PostgreSQL connectivity",
+  "date": "2026-12-10T21:46:53.428865+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "source_sha256": "b5eedce0e92e26509d261faca602f593cb9bb6b6fcae5f16eb5fe5d871bfcfab",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "existing DATABASE_URL; read-only connection",
+  "provider_token_usage": "unavailable",
+  "connected": true,
+  "server_version": "18.6",
+  "passed": true
+}

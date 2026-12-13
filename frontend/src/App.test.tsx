@@ -19,6 +19,43 @@ beforeEach(() => {
   })
 })
 async function start() { const u = userEvent.setup(); render(<App/>); await screen.findByText('Department funds available'); return u }
+it.each(['/chat','/requests'])('reuses a creation key after a timeout and changes it for a new conversation: %s', async path => {
+  const u = await start()
+  const base = mocked.getMockImplementation()!
+  const keys: (string | undefined)[] = []
+  mocked.mockImplementation(async (url, method, body, key) => {
+    if (url === path && method === 'POST') {
+      keys.push(key)
+      if (keys.length === 1) throw new ApiError('Timed out',0,true)
+      return {kind:'proposal',message:'Recovered proposal.',request:req}
+    }
+    return base(url,method,body)
+  })
+  async function send(first = false) {
+    if (path === '/chat') {
+      if (first) await u.type(screen.getByLabelText('Describe a request or ask a question'),'3 keyboards within INR 0')
+      await u.click(screen.getByRole('button',{name:'Send message'}))
+    } else {
+      if (!screen.getByText('Structured request form').closest('details')?.open) await u.click(screen.getByText('Structured request form'))
+      await u.click(screen.getByRole('button',{name:'Build proposal'}))
+    }
+  }
+  await send(true)
+  await screen.findByText('Timed out')
+  expect(keys).toHaveLength(1)
+  await u.click(screen.getByRole('button',{name:/Refresh current status/}))
+  await screen.findByRole('button',{name:'Revise in Assistant'})
+  await u.click(screen.getByRole('button',{name:'Assistant'}))
+  await screen.findByText('Department funds available')
+  await send()
+  await screen.findByText('Recovered proposal.')
+  expect(keys[0]).toBeTruthy()
+  expect(keys[1]).toBe(keys[0])
+  await u.click(screen.getByRole('button',{name:'New conversation'}))
+  await send(true)
+  await waitFor(() => expect(keys).toHaveLength(3))
+  expect(keys[2]).not.toBe(keys[0])
+})
 it('carries clarification context, creates and revises the exact request version', async () => {
   const u = await start()
   const base = mocked.getMockImplementation()!
@@ -27,7 +64,7 @@ it('carries clarification context, creates and revises the exact request version
     if (path !== '/chat') return base(path,method,body)
     calls++
     if (calls === 1) return { kind:'clarification',message:'How many laptops?' }
-    if (calls === 2) { expect(body).toMatchObject({message:expect.stringContaining('How many laptops?')}); return {kind:'proposal',message:'Proposal ready.',request:req} }
+    if (calls === 2) { expect(body).toMatchObject({message:'2 developer laptops within INR 100000',clarification_context:['I need laptops']}); expect(JSON.stringify(body)).not.toContain('How many laptops?'); return {kind:'proposal',message:'Proposal ready.',request:req} }
     expect(body).toMatchObject({request_id:req.id,expected_version:1})
     return {kind:'proposal',message:'Revised.',request:{...req,version:2}}
   })

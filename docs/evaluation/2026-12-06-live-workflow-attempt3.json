@@ -1,0 +1,224 @@
+{
+  "kind": "live workflow",
+  "date": "2026-12-06T19:50:47.900943+05:30",
+  "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+  "working_tree_dirty": true,
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval_mode": "elasticsearch",
+  "database_mode": "PostgreSQL isolated schema",
+  "provider_token_usage": "unavailable",
+  "passed": false,
+  "stages": [
+    {
+      "stage": "browser review",
+      "passed": false,
+      "checks": [
+        {
+          "name": "compiled React creates grounded live-model proposal",
+          "passed": true
+        },
+        {
+          "name": "requester cannot approve or submit without review",
+          "passed": true
+        },
+        {
+          "name": "requester cannot approve or submit without review",
+          "passed": false,
+          "error_type": "Error",
+          "matcher": "toBeVisible",
+          "expected": "visible"
+        }
+      ],
+      "last_model_http_status": 200,
+      "last_proposal": {
+        "kind": "proposal",
+        "mode": "gemini",
+        "intent": {
+          "items": [
+            {
+              "category": "laptop",
+              "role": "developer",
+              "quantity": 5
+            }
+          ],
+          "budget": 300000,
+          "max_days": 7
+        },
+        "total": 96000,
+        "retrieved_ids": [
+          "POL-002",
+          "POL-006",
+          "POL-005",
+          "POL-007"
+        ]
+      }
+    },
+    {
+      "stage": "browser review",
+      "passed": false,
+      "error_type": "AssertionError",
+      "cause_type": "AssertionError",
+      "error_code": "validation_failed"
+    }
+  ],
+  "limitations": [
+    "Synthetic catalogue and simulated enterprise orders.",
+    "Demo browser identities; configured live model and real Elasticsearch.",
+    "Two logical model calls, at most six provider HTTP attempts."
+  ],
+  "retrieval": {
+    "kind": "retrieval",
+    "date": "2026-12-06T19:50:49.600672+05:30",
+    "commit": "b9a4316901315aaceeca8b73214ce89fb819b44d",
+    "working_tree_dirty": true,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "retrieval_mode": "elasticsearch",
+    "database_mode": "not accessed",
+    "provider_token_usage": "unavailable",
+    "stages": [
+      {
+        "stage": "connectivity",
+        "passed": true,
+        "version": "9.5.2"
+      },
+      {
+        "stage": "indexing",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-002",
+          "POL-003",
+          "POL-004",
+          "POL-005",
+          "POL-006",
+          "POL-007"
+        ],
+        "count": 7
+      },
+      {
+        "stage": "embedding",
+        "passed": true,
+        "dimensions": 384
+      },
+      {
+        "stage": "bm25",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-003",
+          "POL-007",
+          "POL-005"
+        ]
+      },
+      {
+        "stage": "vector",
+        "passed": true,
+        "ids": [
+          "POL-001",
+          "POL-005",
+          "POL-007",
+          "POL-004"
+        ]
+      },
+      {
+        "stage": "fusion",
+        "passed": true,
+        "results": [
+          {
+            "query": "approved suppliers",
+            "expected": "POL-001",
+            "actual": [
+              "POL-001",
+              "POL-003",
+              "POL-005",
+              "POL-004"
+            ],
+            "passed": true
+          },
+          {
+            "query": "developer laptop RAM standards",
+            "expected": "POL-002",
+            "actual": [
+              "POL-002",
+              "POL-006"
+            ],
+            "passed": true
+          },
+          {
+            "query": "reuse internal inventory",
+            "expected": "POL-003",
+            "actual": [
+              "POL-003",
+              "POL-007",
+              "POL-001",
+              "POL-006"
+            ],
+            "passed": true
+          },
+          {
+            "query": "budget overspend",
+            "expected": "POL-004",
+            "actual": [
+              "POL-004",
+              "POL-005"
+            ],
+            "passed": true
+          },
+          {
+            "query": "independent approval revisions",
+            "expected": "POL-005",
+            "actual": [
+              "POL-005",
+              "POL-003",
+              "POL-004"
+            ],
+            "passed": true
+          },
+          {
+            "query": "onboarding bundle",
+            "expected": "POL-006",
+            "actual": [
+              "POL-006",
+              "POL-004",
+              "POL-001"
+            ],
+            "passed": true
+          },
+          {
+            "query": "delivery calendar days",
+            "expected": "POL-007",
+            "actual": [
+              "POL-007",
+              "POL-004"
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "stage": "planning",
+        "passed": true,
+        "expected": "POL-002",
+        "actual": [
+          "POL-002",
+          "POL-006",
+          "POL-005",
+          "POL-007"
+        ]
+      }
+    ],
+    "index": "procureflow-policies-v1",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "tls_verification": true,
+    "ca": "configured file",
+    "passed": true
+  },
+  "isolation": {
+    "database_mode": "PostgreSQL isolated schema",
+    "schema": "pf_validation_5267dd69d099412a9220d8a4e7bf246b",
+    "application_records_preserved": true,
+    "cleaned_up": true
+  }
+}

@@ -1,6 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { api, setCsrf } from './api'
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })
+it('sends the caller-provided creation identity', async () => {
+  const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ok:true})))
+  vi.stubGlobal('fetch',fetcher)
+  await api('/requests','POST',{budget:0},'operation-123')
+  expect(fetcher).toHaveBeenCalledWith('/api/requests',expect.objectContaining({headers:expect.objectContaining({'Idempotency-Key':'operation-123'})}))
+})
 it('uses same-origin cookies and CSRF without bearer credentials', async () => {
   const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ok:true})))
   vi.stubGlobal('fetch',fetcher); setCsrf('csrf-value')

@@ -36,8 +36,8 @@ async def test_es_hybrid_contract_and_fusion(monkeypatch):
     def handler(req):
         calls.append(req)
         if req.url.path.endswith('_mapping'):
-            return httpx.Response(200,json={'test-policies':{'mappings':{'_meta':{'embedding_model':'sentence-transformers/all-MiniLM-L6-v2'}}}})
-        return httpx.Response(200,json={'hits':{'hits':[{'_id':'POL-001','_source':{'id':'POL-001','title':'Suppliers','text':'Use approved suppliers','embedding':[1,2,3]}}]}})
+            return httpx.Response(200,json={'test-policies':{'mappings':{'_meta':{'embedding_model':'sentence-transformers/all-MiniLM-L6-v2'},'properties':{'embedding':{'similarity':'cosine'}}}}})
+        return httpx.Response(200,json={'hits':{'hits':[{'_id':'POL-001','_score':0.8,'_source':{'id':'POL-001','title':'Suppliers','text':'Use approved suppliers','embedding':[1,2,3]}}]}})
     monkeypatch.setattr(retrieval,'es_client',lambda:httpx.AsyncClient(base_url='http://test',transport=httpx.MockTransport(handler)))
     result=await retrieval.retrieve('approved suppliers')
     assert len(calls)==3 and len(result)==1 and 'embedding' not in result[0]

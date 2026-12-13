@@ -1,5 +1,6 @@
 """Bounded LangGraph planning and durable, version-bound approval interrupts."""
 import os
+import asyncio
 from contextlib import asynccontextmanager
 from typing import TypedDict
 from fastapi import HTTPException
@@ -19,8 +20,27 @@ class Plan(TypedDict, total=False):
     quote: dict
 
 async def policy_node(state):
-    query=' '.join(i['role']+' '+i['category'] for i in state['intent']['items'])+' supplier budget approval inventory delivery'
-    return {'citations':await retrieve(query)}
+    # Role standards apply to laptops. Peripheral requests instead need equipment
+    # scope evidence; role words otherwise bias their query towards laptop rules.
+    # Keep the two facets separate for mixed requests so neither is diluted.
+    items=state['intent']['items']
+    laptops=sorted({i['role']+' laptop' for i in items if i['category']=='laptop'})
+    peripherals=sorted({i['category'] for i in items if i['category']!='laptop'})
+    queries=[]
+    if laptops: queries.append(' '.join(laptops)+' role standards')
+    if peripherals: queries.append(' '.join(peripherals)+' equipment scope')
+    results=await asyncio.gather(*(retrieve(query,2) for query in queries),
+                                retrieve('supplier budget approval inventory delivery',4))
+    # Round-robin the equipment facets before governance, then deduplicate and
+    # apply the citation cap. Evidence still consists only of retrieved passages.
+    specific=[]
+    for rank in range(max(map(len,results[:-1]),default=0)):
+        specific.extend(hits[rank] for hits in results[:-1] if rank<len(hits))
+    governance=results[-1]
+    passages={}
+    for passage in specific+governance:
+        passages.setdefault(passage['id'],passage)
+    return {'citations':list(passages.values())[:4]}
 
 async def tools_node(state):
     return {'products':await call_tool('GET','/catalogue'), 'funds':await call_tool('GET','/budget/'+state['department'])}
