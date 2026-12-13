@@ -1,191 +1,199 @@
-# Windows setup — read this before running anything
+# ProcureFlow on Windows and Ubuntu WSL
 
-Use PowerShell in the extracted `procureflow` folder, the one containing `ui.py`, `requirements.txt` and this file. Do not run from inside the ZIP. Use a short path such as `C:\Projects\procureflow` to avoid long Windows package paths.
+For an existing installation, follow [Daily startup](#daily-startup). For a fresh checkout, start with [One-time setup](#one-time-setup). The [offline option](#2-first-run-without-api-keys-recommended) needs no API key.
 
-## 1. What to install
+| Component | Where it runs | Purpose |
+| --- | --- | --- |
+| PostgreSQL 18 | Windows service, port 5432 | Requests, approvals, audit history, inventory, budgets and LangGraph checkpoints |
+| Elasticsearch 9.5.2 | Ubuntu WSL, HTTPS on port 9200 | Search over seven synthetic policy documents |
+| FastAPI and LangGraph | Ubuntu WSL, port 8000 | Serve React, handle API calls, plan purchases and pause for review |
+| React | Windows browser at [127.0.0.1:8000](http://127.0.0.1:8000) | Requester and reviewer workspace |
+| Gemini | Hosted API, called by FastAPI | Interpret natural-language requests |
 
-| Tool | Required when? | Must be running? |
-|---|---|---|
-| Python 3.12, 64-bit | Both modes | Python starts the app processes |
-| A browser | Both modes | Yes, to open Streamlit |
-| VS Code | Optional editor | No |
-| Git | Optional version control | No |
-| PostgreSQL 17 | Full database mode | Yes, on port 5432; Docker Compose can provide it |
-| Docker Desktop with Compose | Only if using the provided PostgreSQL container or full containers | Yes, with the engine started |
-| Existing Elasticsearch 9.5.2 | Elasticsearch retrieval mode | Yes, usually on port 9200 |
-| Kibana | Optional administration | No |
-| Gemini or Groq account and API key | LLM mode only | Internet/API access required; no desktop app needed |
-| Sentence Transformers/PyTorch | Elasticsearch vector mode | Python libraries, not separate services |
+Docker is optional. The usual setup needs no separate React, Streamlit, embedding or enterprise API server. Node.js is needed to build or develop React. FastAPI serves the compiled files from `frontend/dist`.
 
-Install Python from https://www.python.org/downloads/ and enable the Python launcher. Check `py -3.12 --version`. You do not need Node.js, npm, ChromaDB, Redis, a local LLM or a GPU.
+## Daily startup
 
-## 2. First run without API keys (recommended)
+These commands assume the existing checkout at `C:\Projects\procureflow`, mounted as `/mnt/c/Projects/procureflow` in Ubuntu. Keep your configured `.env`. Routine startup requires no migration, database reset, policy indexing or dependency reinstall.
 
-Only Python and a browser are needed. PostgreSQL and Elasticsearch may remain stopped for this check. This mode uses SQLite, lexical policy search and a limited demo parser.
+### 1. Check PostgreSQL in Windows PowerShell
 
 ```powershell
-cd C:\Projects\procureflow
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -m alembic upgrade head
-.\.venv\Scripts\python.exe -m scripts.check_services
+Get-Service -Name postgresql-x64-18
 ```
 
-Use `Copy-Item` only on first setup; do not overwrite a configured `.env`. Explicit `.venv` executable paths mean you do not need to change PowerShell execution policy or activate the environment.
+If the status is `Stopped`, run `Start-Service -Name postgresql-x64-18` in an administrator PowerShell window. If your installation uses a different service name, find it with `Get-Service -Name '*postgres*'`. You only need the Windows instance for this setup.
 
-Terminal 1 — keep the backend running:
+### 2. Check Elasticsearch in Ubuntu
+
+Open a PowerShell terminal and enter Ubuntu.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.run_backend
+wsl -d Ubuntu
 ```
 
-Terminal 2 — open another PowerShell in the same folder:
+Check for an existing listener in **Ubuntu Bash**.
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run ui.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```bash
+ss -ltn 'sport = :9200'
 ```
 
-Open http://localhost:8501. API documentation is at http://localhost:8000/docs and the backend health check at http://localhost:8000/health. Stop each process with Ctrl+C.
+If port 9200 is already listening, proceed to the service check below. Otherwise start the existing Elasticsearch installation as your regular Ubuntu user.
 
-Use `5 developer laptops within ₹3 lakh`. Switch to Procurement manager for approval, then submit the approved version. No actual purchases occur. Changes are persisted, so later results can differ as inventory is reserved.
-
-## 3. Enable PostgreSQL
-
-Stop the backend first. Either use an existing PostgreSQL server and create a dedicated database/user, or start Docker Desktop and run:
-
-```powershell
-docker compose up -d db
-docker compose ps db
+```bash
+cd ~/elasticsearch-dev/elasticsearch-9.5.2
+./bin/elasticsearch
 ```
 
-The supplied container creates a dedicated `procureflow` database, username `procureflow`, local-development password `procureflow_local`, and a named volume. If port 5432 is occupied, use your existing server or change the compose host port and URL together. Do not delete an existing database.
+Wait for the node to start and keep this terminal open if you launched Elasticsearch here.
 
-Edit the existing `DATABASE_URL` line in `.env` to:
+### 3. Check the application connections in a second Ubuntu terminal
+
+Open another PowerShell tab, run `wsl -d Ubuntu`, then use **Ubuntu Bash** for the remaining commands.
+
+```bash
+cd /mnt/c/Projects/procureflow
+source ~/venvs/procureflow/bin/activate
+python -m scripts.check_services
+```
+
+Look for database access, Elasticsearch 9.5.2, seven indexed passages, 384-dimensional cosine vectors and a configured model/key. This command reads the requests table and index metadata. It does not call Gemini, check quota, run embedding inference or verify every migration.
+
+If your Elasticsearch password is normally supplied through the shell, enter it privately in this same terminal and repeat the check.
+
+```bash
+read -rsp 'Elasticsearch password: ' ELASTICSEARCH_PASSWORD
+printf '\n'
+export ELASTICSEARCH_PASSWORD
+python -m scripts.check_services
+```
+
+### 4. Start FastAPI and open React
+
+If an existing ProcureFlow server is already answering on port 8000, use it. Otherwise run this in the activated terminal from step 3.
+
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+After startup completes, open **[ProcureFlow](http://127.0.0.1:8000)** in Windows. Use the same host spelling throughout the session. [Health](http://127.0.0.1:8000/health) checks the API and database connection. [API docs](http://127.0.0.1:8000/docs) lists the endpoints.
+
+Keep the backend terminal open. To stop a foreground process you started, press Ctrl+C in its terminal. Restart FastAPI after changing server configuration or rebuilding React. Saved requests and checkpoints persist across restarts. Sign in again after a server restart.
+
+## How the application works
+
+`APP_MODE=demo` enables local demo identities. The interpreter and search settings are independent, so this setup still uses live Gemini and Elasticsearch. Chat can consume provider quota. The structured form supports requests without model interpretation.
+
+FastAPI validates the interpreted fields. Policy search combines keyword and vector results using local CPU embeddings and can abstain when evidence is weak. Elasticsearch contains policy documents. PostgreSQL holds the transactional records.
+
+The planner checks internal inventory before proposing purchases and applies role, supplier, delivery and budget rules. LangGraph saves progress while an independent reviewer decides. Revisions invalidate prior approval. Submission rechecks the approved version, stock, prices and budgets through the in-process enterprise simulator. All enterprise data and submissions are synthetic. No supplier order is sent.
+
+## One-time setup
+
+**Skip this section on the configured machine.** For a new installation, provision a dedicated PostgreSQL database and role on Windows, Ubuntu WSL, Python with venv support, Elasticsearch with HTTPS in Ubuntu, and Linux Node.js/npm. The repository uses Python 3.12 and Node 24 in CI. Use the paths below or substitute your own.
+
+### Python environment and server configuration
+
+From Ubuntu Bash in the checkout, create a Linux virtual environment outside the Windows-mounted directory.
+
+```bash
+cd /mnt/c/Projects/procureflow
+python3 -m venv ~/venvs/procureflow
+source ~/venvs/procureflow/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-embeddings.txt
+cp -n .env.example .env
+```
+
+The copy command preserves an existing file. The example defaults to offline mode. For a **new live installation**, edit the existing entries in the project-root `.env`. Replace the database placeholders with your own URL-encoded credentials and database name. The loopback address assumes Windows PostgreSQL is reachable from WSL through localhost, as in the verified setup.
 
 ```dotenv
-DATABASE_URL=postgresql+psycopg://procureflow:procureflow_local@localhost:5432/procureflow
-```
-
-Then run:
-
-```powershell
-.\.venv\Scripts\python.exe -m alembic upgrade head
-.\.venv\Scripts\python.exe -m scripts.check_services
-```
-
-Restart FastAPI. It seeds synthetic data without overwriting existing records and initializes LangGraph's checkpoint tables. Switching from SQLite starts a separate dataset; this does not copy previous requests. The default database password is for local development only.
-
-## 4. Connect your local Elasticsearch 9.5.2
-
-Keep Elasticsearch running. Install the CPU embedding dependencies (one-time, potentially a large download):
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements-embeddings.txt
-```
-
-Edit `.env` (replace values, do not add duplicate active keys):
-
-```dotenv
+APP_MODE=demo
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/DATABASE
+ENTERPRISE_URL=
+LLM_MODE=gemini
+LLM_MODEL=gemini-3.1-flash-lite
 RETRIEVAL_MODE=elasticsearch
-ELASTICSEARCH_URL=http://localhost:9200
+ELASTICSEARCH_URL=https://localhost:9200
 ELASTICSEARCH_INDEX=procureflow-policies-v1
+ELASTICSEARCH_CA_CERT=~/elasticsearch-dev/elasticsearch-9.5.2/config/certs/http_ca.crt
 EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-For a secured installation, use your actual HTTPS URL, username/password OR encoded API key, and CA certificate path. Example:
+The model ID above is the one used in the [recorded live evaluation](docs/VALIDATION.md). Verify your account has access. Supply `GEMINI_API_KEY` and either `ELASTICSEARCH_USERNAME` plus `ELASTICSEARCH_PASSWORD` or `ELASTICSEARCH_API_KEY` privately to the backend. The Elasticsearch API key takes precedence. Exported environment variables override `.env`. Keep credentials out of Git and frontend variables.
 
-```dotenv
-ELASTICSEARCH_URL=https://localhost:9200
-ELASTICSEARCH_USERNAME=elastic
-ELASTICSEARCH_PASSWORD=your-local-password
-ELASTICSEARCH_CA_CERT=C:/path/to/elasticsearch/config/certs/http_ca.crt
+### Initialize a new database and policy index
+
+Start the services in daily steps 1 and 2. Confirm the database URL targets the **new, empty application database** before initializing its schema from the activated WSL environment.
+
+```bash
+python -m alembic upgrade head
 ```
 
-Do not disable certificate verification or change your existing Elasticsearch security settings. Keep credentials in `.env`, never in Git. Elasticsearch API-key auth takes precedence over username/password when both are set.
+For a **new, absent policy index** only, confirm the target and run the following command. It can download the embedding model and writes policy documents by stable ID. Running it against an existing index can overwrite matching documents. See the [Elasticsearch guide](docs/ELASTICSEARCH_WSL.md) for TLS and restoration details.
 
-Index the sample policies:
+```bash
+python -m scripts.index_policies
+```
+
+FastAPI initializes missing synthetic inventory and budgets and sets up the LangGraph checkpoint tables on startup. Existing database upgrades are separate maintenance work. See the [migration and backup notes](docs/CREATION_IDEMPOTENCY.md).
+
+### Build or refresh React
+
+Use Linux Node/npm in WSL. If Node is installed through nvm, load it with `source ~/.nvm/nvm.sh` first.
+
+```bash
+cd /mnt/c/Projects/procureflow/frontend
+npm ci
+npm run build
+cd ..
+```
+
+Return to daily step 3, then start or restart FastAPI. For frontend development with live updates, use [Vite on port 5173](docs/REACT_FRONTEND.md#install-and-develop-wsl-ubuntu) alongside FastAPI. The normal browser URL remains on port 8000 for the compiled build.
+
+<a name="2-first-run-without-api-keys-recommended"></a>
+
+## Optional offline setup without API keys
+
+Use this alternative for an offline first run. It uses a limited rule-based parser, lexical search, separate SQLite files and the Streamlit fallback. Use a fresh PowerShell window with port 8000 free. These settings apply only to that window and its child processes. They bypass the configured `.env`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.index_policies
-.\.venv\Scripts\python.exe -m scripts.check_services
+Set-Location C:\Projects\procureflow
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHON_DOTENV_DISABLED = '1'
+$env:APP_MODE = 'demo'
+$env:LLM_MODE = 'demo'
+$env:RETRIEVAL_MODE = 'local'
+$env:ENTERPRISE_URL = ''
+$env:DATABASE_URL = 'sqlite:///./data/offline-demo.sqlite3'
+$env:CHECKPOINT_PATH = './data/offline-demo-checkpoints.sqlite3'
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m scripts.run_backend
 ```
 
-The first indexing run downloads the embedding model. Subsequent runs use the cache. This script creates a dedicated index and upserts its policy records; it does not delete any existing index. Your user/key needs permissions to create/read/write that dedicated index. Changing the embedding model requires a new index name and reindexing.
-
-Restart FastAPI after changing `.env`. Local Sentence Transformers runs inside Python; it has no server to start. Elasticsearch mode fails clearly if retrieval is unavailable; it does not silently use demo search.
-
-## 5. Enable the LLM later
-
-You can use the whole request/approval workflow before choosing a provider. When ready, create a key at https://aistudio.google.com/apikey or https://console.groq.com/keys, check its current model availability and quota, then edit `.env`:
-
-```dotenv
-LLM_MODE=gemini
-LLM_MODEL=your-current-supported-model-id
-GEMINI_API_KEY=your-secret-key
-```
-
-Or:
-
-```dotenv
-LLM_MODE=groq
-LLM_MODEL=your-current-supported-model-id
-GROQ_API_KEY=your-secret-key
-```
-
-Choose a model supporting JSON-schema structured outputs; support varies by model. Free quotas are not guaranteed or unlimited. The service does not enable billing or select a paid fallback. Restart FastAPI. Use only synthetic project data when testing with hosted APIs. Provider adapters were contract-tested with mocked responses; verify a live request using your account.
-
-## 6. Optional: run enterprise tools as a separate API
-
-The default already calls the simulated enterprise FastAPI app through an in-process HTTP transport. To demonstrate network API calls, open Terminal 3:
+The migration above initializes only the selected offline SQLite database. On later offline starts, repeat the directory and environment settings and start the backend. In a second Windows PowerShell terminal, start Streamlit.
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.enterprise:app --host 127.0.0.1 --port 8001
+Set-Location C:\Projects\procureflow
+$env:PYTHON_DOTENV_DISABLED = '1'
+$env:APP_MODE = 'demo'
+$env:BACKEND_URL = 'http://127.0.0.1:8000'
+.\.venv\Scripts\python.exe -m streamlit run ui.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
 ```
 
-Set `ENTERPRISE_URL=http://127.0.0.1:8001` in `.env` and restart the main backend. Both processes must use the same `.env`, database and enterprise token. Migration must already have completed. The enterprise API is protected by a service token; it is not a real supplier API.
-
-## 7. Startup order on later days
-
-1. Start Docker Desktop if PostgreSQL runs in Docker; run `docker compose up -d db`.
-2. Start your Elasticsearch service if `RETRIEVAL_MODE=elasticsearch`.
-3. Check internet access if using Gemini/Groq.
-4. Run `python -m scripts.check_services` using the `.venv` Python path.
-5. Start the enterprise API on 8001 if configured separately.
-6. Start FastAPI on 8000.
-7. Start Streamlit on 8501 and open the browser.
-
-For the first-run demo, only steps 6 and 7 are needed after initial migration.
-
-## 8. Tests and evaluation
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m scripts.evaluate
-```
-
-Tests and the evaluation script use temporary databases and do not modify your application requests. `python -m scripts.evaluate --live` uses the configured model/retrieval and consumes API quota. Results go to `test-results/evaluation.json`.
-
-## 9. Optional full-container startup
-
-Create `.env` first. `docker compose --profile app up --build -d` builds the app, starts PostgreSQL, runs migrations and starts both UI/backend. The Docker build includes CPU embeddings. With the default `.env` it uses offline interpretation and lexical retrieval, but PostgreSQL persistence.
-
-To use host Elasticsearch from containers, set `DOCKER_ELASTICSEARCH_URL` to a URL reachable from Docker, usually `http://host.docker.internal:9200`; container localhost is not your Windows host. For HTTPS, mount the CA certificate into the backend container and use its container path in `ELASTICSEARCH_CA_CERT`; the certificate hostname must match the configured URL. Do not disable TLS checks. Index with `docker compose --profile app exec backend python -m scripts.index_policies` after configuring Elasticsearch. This optional container integration has not been executed in the build environment.
-
-Stop containers with `docker compose --profile app down`. Named database volumes are retained. Avoid `down -v` unless you intentionally want to erase the project's database.
+Open [Streamlit](http://127.0.0.1:8501). Close both PowerShell sessions when finished.
 
 ## Troubleshooting
 
-- **No module named ...**: install with the same `.venv\Scripts\python.exe` used to run the app.
-- **Database table missing**: run `alembic upgrade head` against the configured database.
-- **Backend unreachable**: keep Terminal 1 open; check port 8000 and `BACKEND_URL`.
-- **Elasticsearch 401/403**: check credentials and permissions. **TLS error**: check HTTPS URL and CA certificate.
-- **Policy retrieval unavailable**: run indexing and check model download/network access.
-- **API 429**: quota exhausted; retry later or use the structured form/offline mode.
-- **Invalid model response**: verify `LLM_MODEL`, structured-output support and account permissions.
-- **Stale stock/budget at submission**: revise the proposal, obtain fresh approval and submit again.
-- **Port already in use**: stop the conflicting project process or update ports and corresponding URLs together.
-- **PowerShell/psycopg event-loop error**: use `python -m scripts.run_backend`, which explicitly runs an asyncio SelectorEventLoop. Direct uvicorn startup can choose an incompatible Windows event loop for PostgreSQL checkpoints.
+| Symptom | What to check |
+| --- | --- |
+| Database connection fails | Confirm the Windows service, WSL access to the configured host and port, database name and credentials. A connection error alone does not mean the schema needs upgrading. |
+| Elasticsearch returns 401/403 or a TLS error | Check authentication, index permissions and the Ubuntu CA path. Keep certificate verification enabled. |
+| Browser opens API docs instead of React | Check for `frontend/dist/index.html`. Build React in WSL, then restart FastAPI so it mounts the assets. |
+| Port 8000 is occupied | Check the health endpoint and the original terminal before starting another server. |
+| Gemini returns 429 or 503 | Check quota or service availability. Use the structured form for procurement requests while the provider is unavailable. |
+| Browser session expires | Sign in again and reopen saved requests. Unsaved conversation history lives in browser memory. |
+
+[Offline CI](docs/CI.md) and [live evaluation evidence](docs/VALIDATION.md) are separate from application startup. Neither is a daily setup step.
