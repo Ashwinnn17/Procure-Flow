@@ -1,6 +1,16 @@
 # ProcureFlow
 
 ProcureFlow is an IT procurement assistant for equipment requests and employee onboarding. Requesters can describe what they need in chat or use a structured form. The assistant checks internal stock first, proposes eligible purchases within budget, and routes the proposal to an independent reviewer. Revising a request invalidates its approval.
+## Video Demo 
+
+
+
+
+https://github.com/user-attachments/assets/ba4c8b2b-c1da-41e8-969e-9332e0604519
+
+
+
+
 
 ## How it works
 
